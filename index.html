@@ -374,6 +374,18 @@
   .brm{position:absolute;top:8px;inset-inline-end:8px;width:28px;height:28px;border-radius:50%;background:#f4f4f6;color:var(--muted);display:grid;place-items:center}
   .brm svg{width:14px;height:14px}
   .locline .btn.sm{margin:0}
+  .lrow{display:flex;justify-content:space-between;align-items:baseline}
+  .lrow label{margin-bottom:6px}
+  .notebox{background:#fff3ea;color:#5c3a1e;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.6;margin-top:8px}
+  .linkbtn{display:block;margin:12px auto 0;background:none;color:var(--muted);font-size:13px;text-decoration:underline}
+  .pickmap{position:relative;height:min(52vh,420px);border-radius:18px;overflow:hidden;margin-top:6px;box-shadow:0 2px 10px rgba(20,20,30,.1);background:#e8ece8}
+  #lmap{position:absolute;inset:0;z-index:1}
+  .mpin2{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);z-index:500;pointer-events:none}
+  .mpin2 svg{width:46px;height:46px;fill:#F26A1B;stroke:#fff;stroke-width:1.5;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+  .mapbtn{position:absolute;z-index:500;background:#fff;color:var(--ink);border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.2);font-weight:700;font-size:13px}
+  .mapbtn.me{bottom:14px;inset-inline-end:12px;width:46px;height:46px;display:grid;place-items:center;color:var(--accent)}
+  .mapbtn.me svg{width:24px;height:24px}
+  .mapbtn.sat{top:12px;inset-inline-start:12px;padding:9px 12px}
   .warn{background:#fff8db;border:1.5px dashed var(--accent-2);border-radius:14px;padding:12px;font-size:14px;line-height:1.6;margin-top:14px}
 </style>
 </head>
@@ -477,6 +489,29 @@ let fa, fs, auth, fdb;
 /* ===== اللغات ===== */
 const LANGS = { ar:{label:"عربي",dir:"rtl"}, ckb:{label:"کوردی",dir:"rtl"}, tr:{label:"Türkçe",dir:"ltr"}, en:{label:"English",dir:"ltr"} };
 const TX = {
+id_lbl:["رقم الهاتف أو الإيميل","ژمارەی مۆبایل یان ئیمەیڵ","Telefon numarası veya e-posta","Phone number or email"],
+id_ph:["0770 123 4567 أو name@gmail.com","0770 123 4567 یان name@gmail.com","0770 123 4567 veya name@gmail.com","0770 123 4567 or name@gmail.com"],
+bad_id:["اكتب رقم هاتف أو إيميل صحيح","ژمارە یان ئیمەیڵێکی دروست بنووسە","Geçerli bir telefon veya e-posta yaz","Enter a valid phone number or email"],
+email_note:["إذا نسيت كلمة السر، نرسل رابط لتغييرها على هذا الإيميل.","ئەگەر وشەی نهێنیت لەبیرکرد، بەستەری گۆڕینی بۆ ئەم ئیمەیڵە دەنێرین.","Şifreni unutursan, sıfırlama bağlantısını bu e-postaya göndeririz.","If you ever forget your password, we'll send a reset link to this email."],
+rec_email:["إيميل الاسترجاع","ئیمەیڵی گەڕاندنەوە","Kurtarma e-postası","Recovery email"],
+rec_why:["إذا نسيت كلمة السر، نرسل لك رابط لتغييرها على هذا الإيميل.","ئەگەر وشەی نهێنیت لەبیرکرد، بەستەرێکی گۆڕینت بۆ ئەم ئیمەیڵە دەنێرین.","Şifreni unutursan, değiştirme bağlantısını bu e-postaya göndeririz.","If you forget your password, we'll send a reset link to this email."],
+rec_add:["أضف إيميل","ئیمەیڵ زیاد بکە","E-posta ekle","Add email"],
+rl_intro:["اكتب رقمك، ونرسل رابط تغيير كلمة السر إلى إيميل الاسترجاع المسجل بحسابك.","ژمارەکەت بنووسە، بەستەری گۆڕینی وشەی نهێنی بۆ ئیمەیڵی گەڕاندنەوەکەت دەنێرین.","Numaranı yaz; şifre sıfırlama bağlantısını hesabındaki kurtarma e-postasına gönderelim.","Enter your number and we'll send a password reset link to the recovery email on your account."],
+rl_send:["أرسل رابط التغيير","بەستەر بنێرە","Bağlantıyı gönder","Send reset link"],
+rl_sent:["تحقق من إيميلك","ئیمەیڵەکەت بپشکنە","E-postanı kontrol et","Check your email"],
+rl_sent2:["أرسلنا رابط إلى {e}. افتحه واختر كلمة سر جديدة. إذا ما لقيته، شوف مجلد السبام.","بەستەرێکمان نارد بۆ {e}. بیکەرەوە و وشەی نهێنی نوێ هەڵبژێرە. سپام-یش بپشکنە.","{e} adresine bir bağlantı gönderdik. Açıp yeni şifreni seç. Spam klasörüne de bak.","We sent a link to {e}. Open it and choose a new password. Check your spam folder too."],
+rl_none:["هذا الرقم ما عنده إيميل استرجاع. استخدم الخيار تحت.","ئەم ژمارەیە ئیمەیڵی گەڕاندنەوەی نییە. هەڵبژاردەی خوارەوە بەکاربهێنە.","Bu numaranın kurtarma e-postası yok. Aşağıdaki seçeneği kullan.","This number has no recovery email. Use the option below."],
+rl_fail:["ما انرسل. جرّب بعد شوية.","نەنێردرا. دواتر هەوڵ بدەرەوە.","Gönderilemedi. Biraz sonra tekrar dene.","Couldn't send. Please try again in a moment."],
+rl_noemail:["ما عندي إيميل استرجاع","ئیمەیڵی گەڕاندنەوەم نییە","Kurtarma e-postam yok","I don't have a recovery email"],
+map_hint:["حرّك الخريطة حتى يصير الدبوس فوق بيتك بالضبط","نەخشەکە بجوڵێنە تا دەرزییەکە لەسەر ماڵەکەت بێت","Raptiyeyi evinin üstüne getirmek için haritayı kaydır","Move the map until the pin is exactly on your home"],
+map_sat:["🛰️ قمر صناعي","🛰️ مانگی دەستکرد","🛰️ Uydu","🛰️ Satellite"],
+map_street:["🗺️ خريطة","🗺️ نەخشە","🗺️ Harita","🗺️ Map"],
+confirm_loc:["تأكيد الموقع","پشتڕاستکردنەوەی شوێن","Konumu onayla","Confirm location"],
+map_pick:["حدد موقعك على الخريطة","شوێنەکەت لەسەر نەخشە دیاری بکە","Haritada konumunu seç","Choose your location on the map"],
+map_fail:["ما انفتحت الخريطة. تأكد من الإنترنت.","نەخشە نەکرایەوە. ئینتەرنێت بپشکنە.","Harita açılamadı. İnternetini kontrol et.","The map didn't load. Check your internet."],
+loc_fail:["ما كدرنا نعرف موقعك. حرّك الخريطة يدوياً.","شوێنەکەت نەدۆزرایەوە. نەخشە بە دەست بجوڵێنە.","Konumun bulunamadı. Haritayı elle kaydır.","Couldn't find your location. Move the map by hand."],
+loc_on_map:["تم تحديده على الخريطة","لەسەر نەخشە دیاریکراوە","Haritada işaretlendi","Set on the map"],
+optional:["اختياري","ئارەزوومەندانە","isteğe bağlı","optional"],
 city_altunkupri:["التون كوبري", "بردى", "Altınköprü", "Altun Kopri"],
 city_kirkuk:["كركوك", "کەرکووک", "Kerkük", "Kirkuk"],
 city_erbil:["أربيل", "هەولێر", "Erbil", "Erbil"],
@@ -1211,8 +1246,8 @@ function alertBox(txt){ const d=document.createElement("div"); d.className="warn
 /* =========================================================
    الرسم حسب نوع الحساب
    ========================================================= */
-const SUB_VIEWS=["basket","search","myloc","chpw","delacc","report","areports","chat","section","biz","checkout","done","book","booked","market","listing","ledit","editor","activity","aorders"];
-const INPUT_VIEWS=["search","myloc","pwhelp","chpw","checkout","editor","book","ledit","chat","delacc","report"];
+const SUB_VIEWS=["recemail","basket","search","myloc","chpw","delacc","report","areports","chat","section","biz","checkout","done","book","booked","market","listing","ledit","editor","activity","aorders"];
+const INPUT_VIEWS=["recemail","search","myloc","pwhelp","chpw","checkout","editor","book","ledit","chat","delacc","report"];
 function render(){
   document.body.className = (me ? me.role : "") + (view==="chat"&&me ? " chatv" : "");
   $("#cartbar").hidden=true;
@@ -1244,7 +1279,7 @@ function render(){
   ({home:vHome,section:vSection,biz:vBiz,checkout:vCheckout,done:vDone,book:vBook,booked:vBooked,
     market:vMarket,listing:vListing,msgs:vMsgs,chat:vChat,delacc:vDelAcc,chpw:vChPw,report:vReport,areports:vAdminReports,ledit:vLEdit,activity:vActivity,account:vAccount,
     inbox:vInbox,mybiz:vMyBiz,editor:vEditor,
-    overview:vOverview,search:vSearch,basket:vBasket,myloc:vMyLoc,bizs:vAdminBiz,amarket:vAdminMarket,users:vAdminUsers,aorders:vAdminOrders})[view]();
+    overview:vOverview,recemail:vRecEmail,search:vSearch,basket:vBasket,myloc:vMyLoc,bizs:vAdminBiz,amarket:vAdminMarket,users:vAdminUsers,aorders:vAdminOrders})[view]();
   hydrate(); syncHistory();
 }
 const H=(title,sub,extra="",onTitle="",right="")=>{ document.body.dataset.hv=view;
@@ -1293,43 +1328,72 @@ function vLogin(){
   document.body.dataset.view="login";
   H("","");
   A(`<div class="brand2"><img src="logo-mark-light.svg" alt=""><b>Deyoni<i>x</i></b><small>Buy • Sell • Everything</small></div><h2>${t("login")}</h2>
-    <div class="box">${modeTabs("go('login')")}
-      ${authMode==="phone"?`<label>${t("phone")}</label>${phoneRow("lcc","lp")}`:`<label>${t("email")}</label><input id="le2" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@example.com">`}
+    <div class="box">
+      <label>${t("id_lbl")}</label><input id="lid" autocomplete="username" dir="ltr" placeholder="${t("id_ph")}" value="${esc(lastId)}">
       <label>${t("password")}</label><input id="lw" type="password">
       <button class="btn" id="lb" onclick="login()">${t("login_btn")}</button><div class="err" id="le"></div>
       <div class="switch"><a onclick="forgotPw()">${t("forgot_pw")}</a></div>
       <div class="switch">${t("no_account")} <a onclick="go('signup')">${t("signup_now")}</a></div>
     </div>`);
 }
+let lastId="";
+const idKind=v=>{ v=String(v||"").trim(); if(v.includes("@")) return {email:v.toLowerCase()}; const k=phoneKey(lastCC||"964",v); return digits(k).length>=7?{phone:k}:null; };
 async function login(){
-  const w=$("#lw").value; let em, keep;
-  if(authMode==="phone"){ const cc=$("#lcc").value, k=phoneKey(cc,$("#lp").value);
-    if(digits(k).length<7){ $("#le").textContent=t("bad_phone"); return; }
-    em=keyEmail(k); keep=()=>{ setCC("lcc",cc); $("#lp").value=$("#lp").value||k; }; try{ localStorage.setItem("cc",cc); lastCC=cc; }catch(e){} }
-  else { em=$("#le2").value.trim().toLowerCase(); if(!isEmail(em)){ $("#le").textContent=t("bad_email"); return; } keep=()=>{ $("#le2").value=em; }; }
+  const w=$("#lw").value, raw=$("#lid").value.trim(), id=idKind(raw); lastId=raw;
+  if(!id||(id.email&&!isEmail(id.email))){ $("#le").textContent=t("bad_id"); return; }
   $("#lb").textContent="⏳ ..."; $("#le").textContent="";
   tab=null; view=""; cart={}; shop=null;
-  try{ await fa.signInWithEmailAndPassword(auth, em, w); }
-  catch(e){ view="login"; ready=true; render(); keep(); $("#le").textContent=errMsg(e); }
+  const fail=e=>{ view="login"; ready=true; render(); $("#le").textContent=errMsg(e); };
+  if(id.email){ try{ await fa.signInWithEmailAndPassword(auth,id.email,w); }catch(e){ fail(e); } return; }
+  try{ await fa.signInWithEmailAndPassword(auth,keyEmail(id.phone),w); return; }   // older phone accounts
+  catch(e1){
+    try{ const r=await fetch(API_URL(),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"loginEmail",phone:id.phone,password:w})});
+      const j=await r.json().catch(()=>({}));
+      if(r.ok&&j.email){ await fa.signInWithEmailAndPassword(auth,j.email,w); return; }
+    }catch(e2){ console.warn(e2); }
+    fail(e1);
+  }
 }
 async function forgotPw(){
-  if(authMode!=="email"){ try{ pwhelpNum=$("#lp").value; pwhelpCC=$("#lcc").value; }catch(e){} go("pwhelp"); return; }
-  const em=$("#le2").value.trim().toLowerCase(); if(!isEmail(em)){ $("#le").textContent=t("bad_email"); return; }
-  try{ await fa.sendPasswordResetEmail(auth,em); }catch(e){}
-  alertBox(t("reset_sent"));
+  const raw=$("#lid").value.trim(), id=idKind(raw); lastId=raw;
+  if(id&&id.email){ if(!isEmail(id.email)){ $("#le").textContent=t("bad_email"); return; }
+    try{ await fa.sendPasswordResetEmail(auth,id.email); }catch(e){} alertBox(t("reset_sent")); return; }
+  pwhelpNum=raw; pwhelpCC=lastCC||"964"; go("pwhelp");
 }
 /* ===== 🔑 forgot password (phone accounts): send a request to the admin ===== */
 let pwhelpNum="", pwhelpCC="", pwhelpSent=false;
+let pwStage="link";
 function vPwHelp(){
   document.body.dataset.view="pwhelp";
-  H(t("forgot_pw"),"",backBtn("pwhelpSent=false;go('login')"));
-  if(pwhelpSent){ A(`<div class="box" style="margin-top:14px;text-align:center"><div style="font-size:46px">✅</div><h2>${t("rq_sent")}</h2><p class="muted">${t("rq_sent2")}</p>
-    <button class="btn" onclick="pwhelpSent=false;go('login')">${t("login")}</button></div>`); return; }
-  A(`<div class="box" style="margin-top:14px"><p style="line-height:1.7">${t("rq_intro")}</p>
-    <label>${t("phone")}</label>${phoneRow("rcc","rp")}
-    <label>${t("rq_name")}</label><input id="rn" autocomplete="name">
-    <button class="btn" id="rb" onclick="sendPwHelp()">${t("rq_send")}</button><div class="err" id="re"></div></div>`);
+  H(t("forgot_pw"),"",backBtn("pwhelpSent=false;pwStage='link';go('login')"));
+  if(pwhelpSent){ A(`<div class="box" style="margin-top:14px;text-align:center"><div style="font-size:46px">${pwStage==="link"?"📧":"✅"}</div><h2>${pwStage==="link"?t("rl_sent"):t("rq_sent")}</h2>
+    <p class="muted" style="line-height:1.7">${pwStage==="link"?t("rl_sent2",{e:esc(pwSentTo||"")}):t("rq_sent2")}</p>
+    <button class="btn" onclick="pwhelpSent=false;pwStage='link';go('login')">${t("login")}</button>
+    ${pwStage==="link"?`<button class="linkbtn" onclick="pwhelpSent=false;pwStage='req';vPwHelp()">${t("rl_noemail")}</button>`:""}</div>`); return; }
+  if(pwStage==="link"){
+    A(`<div class="box" style="margin-top:14px"><p style="line-height:1.7">${t("rl_intro")}</p>
+      <label>${t("phone")}</label>${phoneRow("rcc","rp")}
+      <button class="btn" id="rb" onclick="sendResetLink()">${t("rl_send")}</button><div class="err" id="re"></div>
+      <button class="linkbtn" onclick="pwStage='req';vPwHelp()">${t("rl_noemail")}</button></div>`);
+  } else {
+    A(`<div class="box" style="margin-top:14px"><p style="line-height:1.7">${t("rq_intro")}</p>
+      <label>${t("phone")}</label>${phoneRow("rcc","rp")}
+      <label>${t("rq_name")}</label><input id="rn" autocomplete="name">
+      <button class="btn" id="rb" onclick="sendPwHelp()">${t("rq_send")}</button><div class="err" id="re"></div></div>`);
+  }
   if(pwhelpCC) setCC("rcc",pwhelpCC); if(pwhelpNum) $("#rp").value=pwhelpNum;
+}
+let pwSentTo="";
+async function sendResetLink(){
+  const k=phoneKey($("#rcc").value,$("#rp").value);
+  if(digits(k).length<7){ $("#re").textContent=t("bad_phone"); return; }
+  pwhelpCC=$("#rcc").value; pwhelpNum=$("#rp").value; $("#rb").textContent="⏳ ...";
+  try{ const r=await fetch(API_URL(),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"forgot",phone:k,lang})});
+    const j=await r.json().catch(()=>({}));
+    if(j.noemail){ $("#rb").textContent=t("rl_send"); $("#re").textContent=t("rl_none"); return; }
+    if(!r.ok) throw new Error(j.error||("HTTP "+r.status));
+    pwSentTo=j.to||""; pwhelpSent=true; vPwHelp();
+  }catch(e){ console.warn(e); $("#rb").textContent=t("rl_send"); $("#re").textContent=t("rl_fail"); }
 }
 async function sendPwHelp(){
   const k=phoneKey($("#rcc").value,$("#rp").value), n=$("#rn").value.trim();
@@ -1369,10 +1433,10 @@ function vSignup(){
       <button id="ro" class="${signRole==='owner'?'sel':''}" onclick="pickRole('owner')"><span>🏪</span>${t("i_owner")}</button>
     </div>
     <div class="box" style="margin-top:12px">
-      ${modeTabs("syncSignup();go('signup')")}
       <label>${t("name")}</label><input id="sn" value="${esc(sdraft.n)}">
-      ${authMode==="email"?`<label>${t("email")}</label><input id="se2" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@example.com" value="${esc(sdraft.e)}">
-      <label>${t("contact_phone")}</label>`:`<label>${t("phone")}</label>`}${phoneRow("scc","sp")}
+      <div class="lrow"><label>${t("phone")}</label><small class="muted">${t("optional")}</small></div>${phoneRow("scc","sp")}
+      <label>${t("email")}</label><input id="se2" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@gmail.com" value="${esc(sdraft.e)}">
+      <div class="notebox">🔒 ${t("email_note")}</div>
       <label>${t("password")}</label><input id="sw" type="password" placeholder="${t("pw_hint")}">
       <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500;font-size:14px;margin-top:14px"><input type="checkbox" id="sagree" style="width:22px;height:22px;flex:none;margin-top:1px">
         <span>${t("agree_pre")} <a href="terms.html" target="_blank" rel="noopener">${t("terms")}</a> ${t("and_w")} <a href="privacy.html" target="_blank" rel="noopener">${t("privacy")}</a>. ${t("no_abuse")}</span></label>
@@ -1381,16 +1445,18 @@ function vSignup(){
     </div>`);
 }
 let sdraft={n:"",e:""};
-function syncSignup(){ if($("#sn")) sdraft.n=$("#sn").value; if($("#se2")) sdraft.e=$("#se2").value; }
+function syncSignup(){ if($("#sn")) sdraft.n=$("#sn").value; if($("#se2")) sdraft.e=$("#se2").value; if($("#srec")) sdraft.r=$("#srec").value; }
 function pickRole(r){ signRole=r; $("#rc").className=r==='customer'?'sel':''; $("#ro").className=r==='owner'?'sel':''; $("#shint").textContent=r==='owner'?t("owner_hint"):''; }
 async function signup(){
-  const n=$("#sn").value.trim(), cc=$("#scc").value, numRaw=$("#sp").value, p=phoneKey(cc,numRaw), w=$("#sw").value;
-  const em=authMode==="email"?$("#se2").value.trim().toLowerCase():"";
-  if(!n||digits(p).length<7||w.length<6){ $("#se").textContent=t("signup_err2"); return; }
-  if(authMode==="email"&&!isEmail(em)){ $("#se").textContent=t("bad_email"); return; }
+  authMode="email";
+  const n=$("#sn").value.trim(), cc=$("#scc").value, numRaw=$("#sp").value, p=digits(numRaw)?phoneKey(cc,numRaw):"", w=$("#sw").value;
+  const em=$("#se2").value.trim().toLowerCase(), rec="";
+  if(!n||w.length<6){ $("#se").textContent=t("signup_err2"); return; }
+  if(p&&digits(p).length<7){ $("#se").textContent=t("bad_phone"); return; }
+  if(!isEmail(em)){ $("#se").textContent=t("bad_email"); return; }
   if(!$("#sagree").checked){ $("#se").textContent=t("agree_err"); return; }
   try{ localStorage.setItem("cc",cc); lastCC=cc; }catch(e){}
-  pend={n, p, cc, num:numRaw, em, mode:authMode, role:signRole, agreed:Date.now()}; pendPw=w;
+  pend={n, p, cc, num:numRaw, em, rec, mode:authMode, role:signRole, agreed:Date.now()}; pendPw=w;
   if(!SMS_VERIFY) return quickSignup();
   vst={sent:false,conf:null,phone:"",left:0}; view="verify"; document.body.dataset.view=""; render();
   sendCode();
@@ -1404,7 +1470,7 @@ async function quickSignup(){
     u=(await fa.createUserWithEmailAndPassword(auth, login, pendPw)).user;
     const role=(pend.mode==="phone"&&pend.p===ADMIN_PHONE)?"admin":pend.role;
     await fs.setDoc(fs.doc(fdb,"users",u.uid),{name:pend.n, phone:pend.p, role, blocked:false, landmark:"", map:"", created:Date.now(),
-      agreed:pend.agreed, login, email:pend.em||"", phoneE164:"none"});
+      agreed:pend.agreed, login, email:pend.em||"", phoneE164:"none", recEmail:pend.rec||""});
     signingUp=false; pend=null; pendPw=null; sdraft={n:"",e:""}; view=""; render();
   }catch(e){
     console.warn(e); const c=(e&&e.code)||"";
@@ -1498,18 +1564,56 @@ function vHome(){
     top=`<button class="card" style="margin-top:12px" onclick="setTab('${s?"inbox":"mybiz"}')"><div class="ic">${s?s.icon:"🏪"}</div>
       <div class="grow"><b>${s?esc(s.name):t("add_biz_btn")}</b><small>${t("manage_biz")}</small></div>${nNew?`<i class="cnt">${t("new_n",{n:nNew})}</i>`:""}</button>`;
   }
-  A(`<button class="locchip" style="margin-top:4px" onclick="go('myloc')"><span class="pin ico">${ICO.pin}</span><span style="min-width:0"><b>${t("your_loc")}</b><small>${me.landmark?esc(me.landmark):t("set_loc")}</small></span><span class="chev">⌄</span></button>
+  A(`<button class="locchip" style="margin-top:4px" onclick="go('myloc')"><span class="pin ico">${ICO.pin}</span><span style="min-width:0"><b>${t("your_loc")}</b><small>${me.landmark?esc(me.landmark):(coordsOf(me.map)?"✓ "+t("loc_on_map"):t("set_loc"))}</small></span><span class="chev">⌄</span></button>
     <div class="search">${ICO.search}<input id="sq" type="search" placeholder="${t("search_ph")}" onfocus="go('search')" readonly></div>
     <div class="catcard"><div class="tiles t4">${tiles}</div></div>`+top);
 }
 /* ===== 📍 my location (landmark) ===== */
+function vRecEmail(){
+  H(t("rec_email"),"",backBtn("setTab('account')"));
+  A(`<div class="box" style="margin-top:14px"><p class="hint" style="margin-top:0">${t("rec_why")}</p><label>${t("email")}</label>
+    <input id="rem" type="email" inputmode="email" dir="ltr" placeholder="name@gmail.com" value="${esc(me.recEmail||"")}">
+    <button class="btn" id="remb" onclick="saveRecEmail()">${t("save")}</button><div class="err" id="reme"></div></div>`);
+}
+async function saveRecEmail(){ const v=$("#rem").value.trim().toLowerCase();
+  if(v&&!isEmail(v)){ $("#reme").textContent=t("bad_email"); return; }
+  const ok=await save(()=>fs.updateDoc(fs.doc(fdb,"users",me.uid),{recEmail:v}),"#reme"); if(ok){ me.recEmail=v; alertBox("✓"); setTab("account"); } }
+/* ===== 📍 my location: pick on a real map (OpenStreetMap / satellite) ===== */
+const HOME_CENTER=[35.7506,44.1458];   // Altun Kopri
+let lmap=null, lpos=null, lsat=true;
+function loadLeaflet(){ if(window.L) return Promise.resolve();
+  return new Promise((ok,no)=>{ const c=document.createElement("link"); c.rel="stylesheet"; c.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"; document.head.appendChild(c);
+    const sc=document.createElement("script"); sc.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"; sc.onload=ok; sc.onerror=no; document.head.appendChild(sc); }); }
 function vMyLoc(){
   H(t("your_loc"),"",backBtn(locFrom==="basket"?"locFrom='';go('basket')":"setTab('home')"));
-  A(`<div class="box" style="margin-top:14px"><label>${t("landmark")}</label><textarea id="mlm" placeholder="${t("landmark_ph")}">${esc(me.landmark||"")}</textarea>
-    <div class="hint">${t("loc_hint")}</div><button class="btn" id="mlb" onclick="saveMyLoc()">${t("save")}</button><div class="err" id="mle"></div></div>`);
+  const c=coordsOf(me.map); lpos=c||null;
+  A(`<div class="pickmap"><div id="lmap"></div><span class="mpin2">${ICO.pin}</span>
+      <button class="mapbtn me" onclick="locMe()" aria-label="${t("use_loc")}">${SV('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/>')}</button>
+      <button class="mapbtn sat" onclick="toggleSat()">${t("map_sat")}</button></div>
+    <div class="hint" style="text-align:center">${t("map_hint")}</div><div class="err" id="mperr"></div>
+    <div class="box" style="margin-top:10px"><label>${t("landmark")} <small class="muted">(${t("optional")})</small></label><textarea id="mlm" placeholder="${t("landmark_ph")}">${esc(me.landmark||"")}</textarea>
+    <button class="btn" id="mlb" onclick="saveMyLoc()">${t("confirm_loc")}</button><div class="err" id="mle"></div></div>`);
+  loadLeaflet().then(()=>{ const el=$("#lmap"); if(!el) return;
+    lmap=L.map(el,{zoomControl:false,attributionControl:true}).setView(c||HOME_CENTER,c?17:14);
+    setLayer(); lmap.on("moveend",()=>{ const m=lmap.getCenter(); lpos=[+m.lat.toFixed(6),+m.lng.toFixed(6)]; });
+    if(!c) locMe(true);
+  }).catch(()=>{ const e=$("#mperr"); if(e) e.textContent=t("map_fail"); });
 }
+let tileL=null;
+function setLayer(){ if(!lmap) return; if(tileL) lmap.removeLayer(tileL);
+  tileL = lsat ? L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Esri"})
+               : L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"});
+  tileL.addTo(lmap); const b=document.querySelector(".mapbtn.sat"); if(b) b.textContent=lsat?t("map_street"):t("map_sat"); }
+function toggleSat(){ lsat=!lsat; setLayer(); }
+function locMe(quiet){ if(!navigator.geolocation){ if(!quiet) $("#mperr").textContent=t("loc_fail"); return; }
+  navigator.geolocation.getCurrentPosition(p=>{ if(lmap) lmap.setView([p.coords.latitude,p.coords.longitude],18); },
+    ()=>{ if(!quiet&&$("#mperr")) $("#mperr").textContent=t("loc_fail"); },{enableHighAccuracy:true,timeout:12000}); }
 async function saveMyLoc(){ const v=$("#mlm").value.trim().slice(0,200);
-  const ok=await save(()=>fs.updateDoc(fs.doc(fdb,"users",me.uid),{landmark:v}),"#mle"); if(ok){ me.landmark=v; if(locFrom==="basket"){ locFrom=""; go("basket"); } else setTab("home"); } }
+  if(lmap){ const m=lmap.getCenter(); lpos=[+m.lat.toFixed(6),+m.lng.toFixed(6)]; }
+  if(!lpos){ $("#mle").textContent=t("map_pick"); return; }
+  const link=`https://maps.google.com/?q=${lpos[0]},${lpos[1]}`;
+  const ok=await save(()=>fs.updateDoc(fs.doc(fdb,"users",me.uid),{landmark:v,map:link}),"#mle");
+  if(ok){ me.landmark=v; me.map=link; loc=link; lmap=null; if(locFrom==="basket"){ locFrom=""; go("basket"); } else setTab("home"); } }
 /* ===== 🔍 search: businesses, products, market ads ===== */
 let sq="";
 function vSearch(){
@@ -2188,6 +2292,8 @@ function vActivity(){
 }
 const accountBox=()=>`<div class="box" style="margin-top:16px"><b style="font-size:18px">${esc(me.name)}</b><div class="muted" dir="ltr" style="text-align:start">📞 ${esc(me.phone)}</div>${me.email?`<div class="muted" dir="ltr" style="text-align:start">✉️ ${esc(me.email)}</div>`:""}
     ${me.landmark?`<div class="hint">🏠 ${t("saved_addr")} ${esc(me.landmark)}</div>`:""}</div>
+    ${!me.email?`<div class="box"><b>✉️ ${t("rec_email")}</b><div class="muted" dir="ltr" style="text-align:start;margin-top:4px">${me.recEmail?esc(me.recEmail):"—"}</div>
+      ${me.recEmail?"":`<div class="hint">${t("rec_why")}</div>`}<button class="btn sm light" onclick="go('recemail')">${me.recEmail?t("change"):t("rec_add")}</button></div>`:""}
     ${notifBox()}
     ${blockedIds().length?`<div class="box"><b>${t("blocked_list")}</b>${blockedIds().map(id=>`<div class="row" style="align-items:center"><span>${esc(blockName(id))}</span><button class="btn sm light" style="margin:0" onclick="unblockUser('${id}')">${t("unblock_btn")}</button></div>`).join("")}</div>`:""}
     <div class="box" style="display:flex;flex-direction:column;gap:8px"><b>${t("help")}</b><a href="support.html" target="_blank" rel="noopener">${t("help")}</a><a href="privacy.html" target="_blank" rel="noopener">${t("privacy")}</a><a href="terms.html" target="_blank" rel="noopener">${t("terms")}</a></div>
