@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Deyonix</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#d9480f">
+<meta name="theme-color" content="#ffffff">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -205,6 +205,175 @@
   .chatdel.sure{font-size:12px;font-weight:700;max-width:90px}
   .cnt{background:var(--red);color:#fff;border-radius:10px;padding:1px 8px;font-size:12px;font-style:normal;align-self:center}
   .btn.msg{background:var(--accent)}
+
+  /* ===================== Design 1 · Modern Light ===================== */
+  :root{--bg:#ffffff;--soft:#f7f6f4;--card:#fff;--ink:#1f1f23;--muted:#7b7b85;--accent:#F26A1B;--accent-2:#F7871E;--line:#ececef;--tint:#fff3ea}
+  body.owner,body.admin{--accent:#F26A1B;--accent-2:#F7871E}
+  body{background:var(--bg)}
+  header{background:#fff;color:var(--ink);border-radius:0;border-bottom:1px solid var(--line);padding:12px 16px 14px;padding-top:calc(12px + var(--sat))}
+  header h1{font-size:22px;color:var(--ink)} header p{color:var(--muted);opacity:1;font-size:14px}
+  .back{background:var(--soft);color:var(--ink);border:1px solid var(--line);font-weight:700}
+  .role{background:var(--tint);color:var(--accent);font-weight:700}
+  .lng{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+  body.chatv header{background:#fff;border-radius:0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+  .card,.box,.order,.item,.stat,.lcard,.tile{border-color:var(--line);box-shadow:0 1px 3px rgba(20,20,30,.04)}
+  .ic{background:var(--tint);color:var(--accent)}
+  input,textarea,select{background:#fff;border-color:#e3e3e8}
+  input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+  .btn{background:var(--accent);box-shadow:0 4px 12px rgba(242,106,27,.25)}
+  .btn.light{box-shadow:none} .btn.sm{box-shadow:none}
+  .qty button{background:var(--tint)} .qty button.add{background:var(--accent)}
+  .cartbar button{background:var(--accent);box-shadow:0 6px 18px rgba(242,106,27,.35)}
+  .cartbar .n{background:#fff;color:var(--accent)}
+  .tabs{border-top:1px solid var(--line);box-shadow:0 -2px 12px rgba(0,0,0,.04)}
+  .tabs button{font-weight:600;font-size:11px;color:#9a9aa3}
+  .tabs button span{display:flex;justify-content:center;height:26px;align-items:center}
+  .tabs button svg{width:24px;height:24px}
+  .tabs button.on{color:var(--accent)}
+  .chips button.on,.langs button.on,.slots button.on{background:var(--accent);border-color:var(--accent)}
+  h2{font-size:17px;font-weight:800}
+  /* home */
+  .hbrand{display:flex;align-items:center;gap:8px;direction:ltr}
+  .hbrand img{width:40px;height:40px}
+  .hbrand b{font-family:system-ui,-apple-system,sans-serif;font-weight:800;font-size:24px;color:var(--ink);line-height:1}
+  .hbrand b i{font-style:normal;color:var(--accent)}
+  .hbrand small{display:block;font-size:10px;letter-spacing:1.5px;color:var(--muted)}
+  .hello{font-size:15px;color:var(--muted);margin:14px 2px 8px}
+  .hello b{color:var(--ink)}
+  .locchip{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:start;color:var(--ink);box-shadow:0 1px 3px rgba(20,20,30,.04)}
+  .locchip .pin{width:34px;height:34px;border-radius:50%;background:var(--tint);display:grid;place-items:center;flex:none}
+  .locchip .pin svg{width:18px;height:18px}
+  .locchip b{display:block;font-size:13px} .locchip small{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw}
+  .locchip .chev{margin-inline-start:auto;color:var(--muted);font-size:18px}
+  .search{position:relative;margin-top:10px}
+  .search input{padding-inline-start:42px;background:var(--soft);border:1px solid var(--line);border-radius:14px;height:46px}
+  .search svg{position:absolute;inset-inline-start:13px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted);pointer-events:none}
+  .tiles.t4{grid-template-columns:repeat(4,1fr);gap:8px}
+  .tiles.t4 .tile{padding:12px 4px 10px;border-radius:16px;gap:6px}
+  .tiles.t4 .tile span{width:44px;height:44px;border-radius:14px;background:var(--tint);display:grid;place-items:center;font-size:0}
+  .tiles.t4 .tile span svg{width:24px;height:24px}
+  .tiles.t4 .tile b{font-size:11.5px;font-weight:700;line-height:1.25;text-align:center}
+  .tiles.t4 .tile small{top:4px;inset-inline-end:4px;font-size:10px}
+  .sres h2{margin-top:16px}
+  .hbar{display:flex;align-items:center;gap:6px}
+  .hib{width:38px;height:38px;border-radius:12px;background:none;color:var(--ink);display:grid;place-items:center;position:relative}
+  .hib svg{width:24px;height:24px} .hib.bell{color:var(--accent)}
+  .hib i{position:absolute;top:4px;right:4px;width:9px;height:9px;border-radius:50%;background:var(--red);border:2px solid #fff}
+  .hcenter{display:flex;flex-direction:column;align-items:center;text-align:center;direction:ltr;margin-top:-4px}
+  .hcenter img{width:66px;height:56px;object-fit:contain}
+  .hcenter b{font-family:system-ui,-apple-system,sans-serif;font-weight:800;font-size:30px;line-height:1;color:var(--ink)}
+  .hcenter b i{font-style:normal;color:var(--accent)}
+  .hcenter small{font-size:12px;color:var(--muted);letter-spacing:.5px;margin-top:3px;display:block}
+  body[data-hv=home] header{border-bottom:none;padding-bottom:4px}
+  .catcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 6px;box-shadow:0 2px 10px rgba(20,20,30,.05);margin-top:12px}
+  .catcard .tiles.t4{gap:2px}
+  .catcard .tile{border:none;box-shadow:none;background:none;padding:8px 2px}
+  .catcard .tile span{background:none;width:34px;height:34px}
+  .catcard .tile span svg{width:28px;height:28px}
+  .bcover{width:100%;height:200px;object-fit:cover;border-radius:18px;margin-top:12px;display:block;background:linear-gradient(135deg,#ffe8d6,#fff3ea)}
+  div.bcover{display:grid;place-items:center;font-size:70px}
+  .btitle{margin:12px 2px 4px}
+  .btitle b{font-size:21px;font-weight:800;display:block}
+  .bmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:4px}
+  .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pcard{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 1px 4px rgba(20,20,30,.05);display:flex;flex-direction:column}
+  .pcard img,.pcard .ph{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--tint);display:grid;place-items:center;font-size:40px}
+  .pcard .pb{padding:8px 10px 10px;display:flex;flex-direction:column;gap:2px;flex:1}
+  .pcard .pb b{font-size:14px;line-height:1.3}
+  .pcard .pf{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;margin-top:auto;padding-top:4px}
+  .pcard .pf .pr{white-space:nowrap}
+  .pcard .pf .pr{color:var(--ink);font-size:15px;font-weight:800;margin:0}
+  .padd{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-size:20px;font-weight:700;line-height:1;display:grid;place-items:center}
+  .pqty{display:flex;align-items:center;gap:6px;background:var(--tint);border-radius:16px;padding:2px}
+  .pqty button{width:26px;height:26px;border-radius:50%;background:#fff;color:var(--accent);font-weight:800;font-size:16px}
+  .pqty button.add{background:var(--accent);color:#fff} .pqty span{font-weight:800;min-width:14px;text-align:center;font-size:14px}
+  .cartbar2{display:flex;gap:10px;max-width:532px;margin:0 auto}
+  .cartbar2 .cb1{flex:none;background:#fff!important;color:var(--ink)!important;border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.08)!important;width:auto!important;gap:8px}
+  .cartbar2 .cb1 svg{width:20px;height:20px}
+  .cartbar2 .cb2{flex:1}
+  .mapbox{height:170px;border-radius:18px;overflow:hidden;margin-top:12px;position:relative;border:1px solid var(--line);
+    background:#eef0ee repeating-linear-gradient(0deg,transparent 0 38px,#fff 38px 44px),repeating-linear-gradient(90deg,transparent 0 52px,#fff 52px 58px)}
+  .mapbox iframe{width:100%;height:100%;border:0}
+  .mapbox .mpin{position:absolute;left:50%;top:50%;transform:translate(-50%,-90%);color:#e03131}
+  .mapbox .mpin svg{width:40px;height:40px;fill:#e03131;stroke:#fff}
+  .locline{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+  .locline .ico svg{width:22px;height:22px}
+  .locline b{display:block;font-size:14px} .locline small{display:block}
+  .sumbox .row{font-size:15px} .sumbox .row.t{font-size:18px;border-top:1px solid var(--line)}
+  .stats.s3{grid-template-columns:repeat(3,1fr);gap:8px}
+  .stats.s3 .stat{text-align:center;padding:12px 6px;background:var(--tint);border:none}
+  .stats.s3 .stat b{font-size:26px} .stats.s3 .stat small{font-size:11.5px;color:var(--ink);font-weight:700}
+  .ico{color:var(--accent);display:inline-flex}
+
+  /* ---- Design 1 · exact header & details ---- */
+  body{background:#fafafa}
+  header{background:#fafafa;border-bottom:none;padding:8px 12px 6px;padding-top:calc(8px + var(--sat))}
+  .hrow{display:flex;align-items:center;gap:4px;min-height:44px;margin:0}
+  .htt{flex:1;min-width:0;text-align:start;background:none;color:inherit;padding:0}
+  header h1{font-size:19px;font-weight:800;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header p{font-size:12.5px;margin-top:1px}
+  .hright{display:flex;align-items:center;gap:2px;margin-inline-start:auto}
+  .back{background:none!important;border:none!important;width:40px;height:40px;padding:0;margin:0;display:grid;place-items:center;color:var(--ink)}
+  .back svg{width:24px;height:24px}
+  .lng{background:none!important;border:none!important;color:var(--muted)!important;height:40px;padding:0 6px;gap:3px;font-size:12px}
+  .lng svg{width:20px;height:20px} .lng small{font-size:11px;font-weight:800;color:var(--muted)}
+  html[dir=rtl] .lng{order:0}
+  .role{display:none!important}
+  .hti svg{width:24px;height:24px}
+  body[data-hv=home] header{padding-bottom:0}
+  .hcenter{margin:2px 0 6px}
+  .hcenter img{width:78px;height:64px}
+  .hcenter b{font-size:32px}
+  .locchip{border:none;box-shadow:0 2px 10px rgba(20,20,30,.07);padding:10px 14px}
+  .locchip .pin{background:none;width:24px;height:24px}
+  .locchip .pin svg{width:22px;height:22px;fill:var(--accent);stroke:#fff}
+  .locchip b{font-size:13.5px}
+  .search input{background:#fff;border:none;box-shadow:0 2px 10px rgba(20,20,30,.07);height:44px;font-size:15px}
+  .search svg{color:var(--ink)}
+  .catcard{background:none;border:none;box-shadow:none;padding:0;margin-top:14px}
+  .catcard .tiles.t4{gap:9px}
+  .catcard .tile{background:#fff;border:none;box-shadow:0 2px 10px rgba(20,20,30,.07);border-radius:14px;padding:12px 2px 9px;min-height:88px;justify-content:flex-start;gap:6px}
+  .catcard .tiles.t4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .catcard .tile span{width:30px;height:30px;background:none!important}
+  .catcard .tile b{overflow-wrap:anywhere}
+  .catcard .tile span svg{width:28px;height:28px;stroke-width:2.1}
+  .catcard .tile b{font-size:10.5px;font-weight:600}
+  .tabs{background:#fff}
+  .tabs button.on svg{fill:currentColor;fill-opacity:.15}
+  .bcover{height:180px;border-radius:16px;margin-top:6px}
+  .btitle b{font-size:20px}
+  .pcard{border:none;box-shadow:0 2px 10px rgba(20,20,30,.07)}
+  .pcard img,.pcard .ph{aspect-ratio:1.25/1;border-radius:12px;margin:6px 6px 0;width:calc(100% - 12px)}
+  .cartbar2 .cb1{border-color:#e6e6ea}
+  .mapbox{margin-top:6px;border:none;box-shadow:0 2px 10px rgba(20,20,30,.07)}
+  .locline,.sumbox{border:none;box-shadow:0 2px 10px rgba(20,20,30,.07)}
+  .locline .ico svg{fill:var(--accent);stroke:#fff;width:24px;height:24px}
+  .sumbox .row.t span:last-child{font-size:22px;font-weight:800}
+  .rhead{display:flex;justify-content:space-between;align-items:center}
+  .olist{display:flex;flex-direction:column;gap:8px}
+  .orow{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(20,20,30,.07);overflow:hidden}
+  .orh{display:flex;align-items:center;gap:10px;width:100%;background:none;padding:10px;text-align:start;color:var(--ink)}
+  .othumb{width:44px;height:44px;border-radius:10px;object-fit:cover;background:var(--tint);display:grid;place-items:center;font-size:24px;flex:none}
+  .orh b{display:block;font-size:14px} .orh small{display:block;font-size:12px}
+  .orow .order{box-shadow:none;border:none;border-top:1px solid var(--line);border-radius:0;margin:0}
+  .pill{font-size:11px;font-weight:700;padding:4px 10px;border-radius:12px;white-space:nowrap}
+  .p-new{background:#fff1e6;color:#d9480f} .p-accepted{background:#e6f6ea;color:#2b8a3e} .p-onway{background:#e7f1fb;color:#1c7ed6}
+  .p-delivered{background:#f1f3f5;color:#495057} .p-cancelled{background:#fff0f0;color:#c92a2a}
+  .stats.s3 .stat{background:#fff3ea;border-radius:14px}
+  .hcount{font-size:13px;color:var(--muted);font-weight:600}
+  .hbadge{position:absolute;top:2px;right:0;background:var(--accent);color:#fff;font-size:10px;border-radius:9px;padding:0 5px;line-height:16px;border:2px solid #fafafa}
+  .bigico svg{width:56px;height:56px}
+  .bshop{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px;box-shadow:0 2px 10px rgba(20,20,30,.07);margin-top:8px}
+  .bshop b{display:block;font-size:15px}
+  .blist{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+  .bline{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:16px;padding:10px;box-shadow:0 2px 10px rgba(20,20,30,.07);position:relative}
+  .bimg{width:70px;height:70px;border-radius:12px;object-fit:cover;background:var(--tint);display:grid;place-items:center;font-size:32px;flex:none}
+  .bline .grow b{display:block;font-size:15px;padding-inline-end:26px} .bline .grow small{display:block}
+  .bctl{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+  .blt{font-size:15px;font-weight:800}
+  .brm{position:absolute;top:8px;inset-inline-end:8px;width:28px;height:28px;border-radius:50%;background:#f4f4f6;color:var(--muted);display:grid;place-items:center}
+  .brm svg{width:14px;height:14px}
+  .locline .btn.sm{margin:0}
   .warn{background:#fff8db;border:1.5px dashed var(--accent-2);border-radius:14px;padding:12px;font-size:14px;line-height:1.6;margin-top:14px}
 </style>
 </head>
@@ -242,7 +411,8 @@ const SMS_VERIFY = false;   // ← غيّرها إلى true لما تفعّل ا
 const ADMIN_PHONE = "07700000000";   // رقم المدير
 const DELIVERY = 2000;               // أجرة التوصيل بالدينار
 const EMAIL_DOMAIN = "otlob.app";
-const RESET_URL = "";   // ← link of the "resetpassword" server function (Google Cloud), filled in after setup
+const RESET_URL = "";   // ← link of the "deyonix-api" server (Google Cloud), filled in after setup
+const API_URL = ()=>RESET_URL;   // ← link of the "resetpassword" server function (Google Cloud), filled in after setup
 
 /* ===== الأقسام =====
    order   = طلب منتجات (مطاعم، محلات، صيدليات)
@@ -255,6 +425,32 @@ const CATS = {
 };
 const KINDS = {"food": ["kebab", "shawarma", "pizza", "burger", "fastfood", "grill", "chicken", "iraqi", "sweets", "bakery", "cafe", "juice", "other"], "grocery": ["supermarket", "veg", "butcher", "bakery", "home", "clothes", "phones", "other"], "pharmacy": ["pharmacy", "other"], "doctor": ["general", "dentist", "children", "women", "eyes", "ent", "bones", "skin", "internal", "other"], "barber": ["men", "women", "other"], "taxi": ["taxi", "van", "other"]};
 const kindLbl=s=>{ const c=catOf(s), L=KINDS[c]; if(s.kind&&s.kind!=="other"&&L&&L.includes(s.kind)) return t("k_"+c+"_"+s.kind); return esc(s.type||""); };
+
+/* ===== line icons (Design 1) ===== */
+const SV=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ICO={
+ food:SV('<path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 1.5-3 4-3 7h3v11"/>'),
+ grocery:SV('<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L21 7H6"/>'),
+ pharmacy:SV('<rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/>'),
+ doctor:SV('<path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/>'),
+ barber:SV('<circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8.5 20 18M8 15.5 20 6"/>'),
+ taxi:SV('<path d="M5 17h14M5 17v2M19 17v2M4 13l1.8-5a2 2 0 0 1 1.9-1.4h8.6a2 2 0 0 1 1.9 1.4L20 13M4 13h16v4H4z"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/>'),
+ services:SV('<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/>'),
+ market:SV('<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/>'),
+ home:SV('<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>'),
+ activity:SV('<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/>'),
+ msgs:SV('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'),
+ account:SV('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
+ inbox:SV('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10.3 21a2 2 0 0 0 3.4 0"/>'),
+ mybiz:SV('<path d="M3 9 4.5 4h15L21 9M3 9v11h18V9M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M9 20v-6h6v6"/>'),
+ overview:SV('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
+ users:SV('<circle cx="9" cy="8" r="3.5"/><path d="M2 21a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M22 21a7 7 0 0 0-4-6.3"/>'),
+ pin:SV('<path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/>'),
+ search:SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>')
+};
+ICO.bizs=ICO.mybiz; ICO.amarket=ICO.market;
+const CITIES = ["altunkupri", "kirkuk", "erbil", "sulaymaniyah", "duhok", "baghdad", "mosul", "basra", "najaf", "karbala", "hilla", "tikrit", "samarra", "baqubah", "ramadi", "fallujah", "kut", "amarah", "nasiriyah", "diwaniyah", "samawah", "tuzkhurmatu", "dibis", "daquq", "hawija", "kifri", "chamchamal", "kalar", "koya", "ranya", "shaqlawa", "soran", "zakho", "halabja", "khanaqin", "talafar", "other"];
+const cityLbl=k=>k?t("city_"+k):"";
 const SUBS = ["electrician","plumber","handyman","mechanic","carpenter","painter","ac","other"];
 const SUBI = {electrician:"⚡",plumber:"🚰",handyman:"🛠️",mechanic:"🔩",carpenter:"🪚",painter:"🖌️",ac:"❄️",other:"🔧"};
 const MCATS = ["cars","phones","furniture","tools","clothes","other"];
@@ -281,6 +477,89 @@ let fa, fs, auth, fdb;
 /* ===== اللغات ===== */
 const LANGS = { ar:{label:"عربي",dir:"rtl"}, ckb:{label:"کوردی",dir:"rtl"}, tr:{label:"Türkçe",dir:"ltr"}, en:{label:"English",dir:"ltr"} };
 const TX = {
+city_altunkupri:["التون كوبري", "بردى", "Altınköprü", "Altun Kopri"],
+city_kirkuk:["كركوك", "کەرکووک", "Kerkük", "Kirkuk"],
+city_erbil:["أربيل", "هەولێر", "Erbil", "Erbil"],
+city_sulaymaniyah:["السليمانية", "سلێمانی", "Süleymaniye", "Sulaymaniyah"],
+city_duhok:["دهوك", "دهۆک", "Duhok", "Duhok"],
+city_baghdad:["بغداد", "بەغدا", "Bağdat", "Baghdad"],
+city_mosul:["الموصل", "موسڵ", "Musul", "Mosul"],
+city_basra:["البصرة", "بەسرە", "Basra", "Basra"],
+city_najaf:["النجف", "نەجەف", "Necef", "Najaf"],
+city_karbala:["كربلاء", "کەربەلا", "Kerbela", "Karbala"],
+city_hilla:["الحلة", "حیللە", "Hille", "Hilla"],
+city_tikrit:["تكريت", "تکریت", "Tikrit", "Tikrit"],
+city_samarra:["سامراء", "سامەڕا", "Samarra", "Samarra"],
+city_baqubah:["بعقوبة", "بەعقووبە", "Bakuba", "Baqubah"],
+city_ramadi:["الرمادي", "ڕومادی", "Ramadi", "Ramadi"],
+city_fallujah:["الفلوجة", "فەللووجە", "Felluce", "Fallujah"],
+city_kut:["الكوت", "کووت", "Kut", "Kut"],
+city_amarah:["العمارة", "عەمارە", "Amara", "Amarah"],
+city_nasiriyah:["الناصرية", "ناسریە", "Nasıriye", "Nasiriyah"],
+city_diwaniyah:["الديوانية", "دیوانیە", "Divaniye", "Diwaniyah"],
+city_samawah:["السماوة", "سەماوە", "Semave", "Samawah"],
+city_tuzkhurmatu:["طوزخورماتو", "دووز خورماتوو", "Tuzhurmatu", "Tuz Khurmatu"],
+city_dibis:["الدبس", "دووبز", "Dibis", "Dibis"],
+city_daquq:["داقوق", "تاوووق", "Tavuk", "Daquq"],
+city_hawija:["الحويجة", "حەویجە", "Havice", "Hawija"],
+city_kifri:["كفري", "کفری", "Kifri", "Kifri"],
+city_chamchamal:["جمجمال", "چەمچەماڵ", "Çemçemal", "Chamchamal"],
+city_kalar:["كلار", "کەلار", "Kelar", "Kalar"],
+city_koya:["كويه", "کۆیە", "Koye", "Koya"],
+city_ranya:["رانية", "ڕانیە", "Raniye", "Ranya"],
+city_shaqlawa:["شقلاوة", "شەقڵاوە", "Şaklava", "Shaqlawa"],
+city_soran:["سوران", "سۆران", "Soran", "Soran"],
+city_zakho:["زاخو", "زاخۆ", "Zaho", "Zakho"],
+city_halabja:["حلبجة", "هەڵەبجە", "Halepçe", "Halabja"],
+city_khanaqin:["خانقين", "خانەقین", "Hanekin", "Khanaqin"],
+city_talafar:["تلعفر", "تەلەعفەر", "Telafer", "Tal Afar"],
+city_other:["مكان آخر", "شوێنی تر", "Başka yer", "Other place"],
+l_city:["المدينة / المنطقة","شار / ناوچە","Şehir / bölge","City / area"],
+l_area:["الحي أو المنطقة (اختياري)","گەڕەک یان ناوچە (ئارەزوومەندانە)","Mahalle (isteğe bağlı)","Neighbourhood (optional)"],
+l_area_ph:["مثال: حي الشهداء","نموونە: گەڕەکی شەهیدان","Örn: Şehitler mahallesi","Example: Al-Shuhada neighbourhood"],
+all_cities:["كل المدن","هەموو شارەکان","Tüm şehirler","All cities"],
+choose_city:["اختر المدينة","شار هەڵبژێرە","Şehir seç","Choose a city"],
+
+your_basket:["سلتك","سەبەتەکەت","Sepetin","Your Basket"],
+items_n:["{n} منتج","{n} بەرهەم","{n} ürün","{n} items"],
+clear_all:["إفراغ السلة","بەتاڵکردنەوەی سەبەتە","Sepeti boşalt","Clear basket"],
+clear_q:["متأكد تريد تفرغ السلة؟","دڵنیایت سەبەتەکە بەتاڵ دەکەیتەوە؟","Sepeti boşaltmak istediğine emin misin?","Remove all items from your basket?"],
+remove_q:["تشيل هذا المنتج من السلة؟","ئەم بەرهەمە لابەریت؟","Bu ürün sepetten çıkarılsın mı?","Remove this item from your basket?"],
+yes_rm:["نعم، شيل","بەڵێ، لاببە","Evet, çıkar","Yes, remove"],
+cancel_b:["لا","نەخێر","Vazgeç","Cancel"],
+other_shop_q:["سلتك فيها منتجات من «{s}». كل طلب يكون من محل واحد. تفرغ السلة وتبدأ من هنا؟","سەبەتەکەت بەرهەمی «{s}»ی تێدایە. هەر داواکارییەک لە یەک شوێنە. بەتاڵی بکەیتەوە؟","Sepetinde «{s}» ürünleri var. Her sipariş tek bir işletmeden olur. Sepeti boşaltıp burada başlansın mı?","Your basket has items from “{s}”. Each order comes from one business. Clear it and start here?"],
+start_here:["إفراغ والبدء هنا","بەتاڵکردن و دەستپێکردن","Boşalt ve başla","Clear & start here"],
+keep_basket:["خليني أكمل سلتي","سەبەتەکەم تەواو بکەم","Sepetime dön","Go to my basket"],
+deliver_to:["التوصيل إلى","گەیاندن بۆ","Teslimat adresi","Deliver to"],
+change:["تغيير","گۆڕین","Değiştir","Change"],
+subtotal_l:["المنتجات","بەرهەمەکان","Ara toplam","Subtotal"],
+proceed:["متابعة للدفع","بەردەوامبوون","Ödemeye geç","Proceed to Checkout"],
+basket_empty:["سلتك فارغة","سەبەتەکەت بەتاڵە","Sepetin boş","Your basket is empty"],
+go_shop:["ابدأ التسوق","دەست بە کڕین بکە","Alışverişe başla","Start shopping"],
+each:["للقطعة","دانەیەک","adet","each"],
+closed_basket:["المحل مسكر هسه. ما تكدر تطلب لحد ما يفتح.","ئێستا داخراوە.","İşletme şu an kapalı.","This business is closed right now. You can order when it opens."],
+item_gone:["بعض المنتجات تغيرت أو انحذفت. راجع سلتك.","هەندێک بەرهەم گۆڕاون.","Bazı ürünler değişti; sepetini kontrol et.","Some items changed or were removed. Please check your basket."],
+tab_chat:["المحادثات","چات","Sohbet","Chat"],
+tab_orders:["الطلبات","داواکارییەکان","Siparişler","Orders"],
+tab_profile:["حسابي","پرۆفایل","Profil","Profile"],
+cart_n:["السلة","سەبەتە","Sepet","Cart"],
+place_order:["تأكيد الطلب","ناردنی داواکاری","Siparişi ver","Place Order"],
+deliv_fee:["أجرة التوصيل","کرێی گەیاندن","Teslimat ücreti","Delivery Fee"],
+total:["المجموع","کۆی گشتی","Toplam","Total"],
+biz_dash:["لوحة العمل","داشبۆردی کار","İşletme paneli","Business Dashboard"],
+new_orders:["طلبات جديدة","داواکاری نوێ","Yeni siparişler","New Orders"],
+active_n:["قيد التنفيذ","لە کاردایە","Aktif","Active"],
+today_n:["اليوم","ئەمڕۆ","Bugün","Today"],
+recent_orders:["آخر الطلبات","دوایین داواکارییەکان","Son siparişler","Recent Orders"],
+menu_open:["القائمة","مێنیو","Menü","Menu"],
+your_loc:["موقعك","شوێنەکەت","Konumun","Your location"],
+set_loc:["حدد علامة قرب بيتك","نیشانەیەک نزیک ماڵەکەت دابنێ","Evinin yakınındaki bir yer işareti ekle","Add a landmark near your home"],
+loc_hint:["مثل: قرب جامع النور، بيت باب أخضر. نستخدمها عند الطلب لأن ماكو عناوين شوارع.","وەک: نزیک مزگەوتی نوور. لە کاتی داواکردن بەکاری دەهێنین.","Örn: Nur Camii yanı. Sokak adresi olmadığı için siparişte kullanılır.","For example: near Al-Noor mosque, green door. Used for orders, since there are no street addresses."],
+search:["بحث","گەڕان","Ara","Search"],
+search_ph:["ابحث عن مطعم، منتج، أو إعلان...","گەڕان بۆ چێشتخانە، بەرهەم یان ڕیکلام...","Restoran, ürün veya ilan ara...","Search restaurants, products, ads..."],
+search_hint:["اكتب حرفين أو أكثر","دوو پیت یان زیاتر بنووسە","En az iki harf yaz","Type at least 2 letters"],
+no_results:["ما لقينا شي","هیچ نەدۆزرایەوە","Sonuç yok","No results"],
+products:["المنتجات","بەرهەمەکان","Ürünler","Products"],
 k_food_kebab:["كباب", "کەباب", "Kebap", "Kebab"],
 k_food_shawarma:["شاورما", "شاوەرمە", "Döner", "Shawarma"],
 k_food_pizza:["بيتزا", "پیتزا", "Pizza", "Pizza"],
@@ -713,7 +992,7 @@ function t(k,vars){ let s=(TX[k]||[k])[LI[lang]] ?? (TX[k]||[k])[0]; if(vars) fo
 function applyLang(){ document.documentElement.lang=lang; document.documentElement.dir=LANGS[lang].dir; }
 function setLang(l){ lang=l; try{localStorage.setItem("lang",l);}catch(e){} applyLang(); document.body.dataset.view=""; render(); }
 const LCODE={ar:"AR",ckb:"KU",tr:"TR",en:"EN"};
-const langBtn=()=>`<button class="lng" aria-label="${t("language")}" onclick="openLangMenu(event)">🌐 ${LCODE[lang]}</button>`;
+const langBtn=()=>`<button class="lng" aria-label="${t("language")}" onclick="openLangMenu(event)">${SV('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>')}<small>${LCODE[lang]}</small></button>`;
 function closeLangMenu(){ const m=document.querySelector(".lmenu"); if(m) m.remove(); document.removeEventListener("click",closeLangMenu,true); }
 function openLangMenu(ev){
   ev.stopPropagation(); if(document.querySelector(".lmenu")){ closeLangMenu(); return; }
@@ -897,6 +1176,7 @@ const byTime=a=>a.sort((x,y)=>(y.time||0)-(x.time||0));
 function startListeners(){
   const keep=unsubs.shift(); unsubs.forEach(f=>{try{f()}catch(e){}}); unsubs=[]; if(keep) unsubs.push(keep); marketOn=false;
   const C=n=>fs.collection(fdb,n), W=fs.where, Q=fs.query, uid=me.uid;
+  setTimeout(setupPush,1500);
   if(me.role==="admin"){
     listen(C("shops"), a=>{ shops=a; checkNotify("adminShops",a); });
     listen(C("orders"), a=>allOrders=byTime(a));
@@ -931,8 +1211,8 @@ function alertBox(txt){ const d=document.createElement("div"); d.className="warn
 /* =========================================================
    الرسم حسب نوع الحساب
    ========================================================= */
-const SUB_VIEWS=["chpw","delacc","report","areports","chat","section","biz","checkout","done","book","booked","market","listing","ledit","editor","activity","aorders"];
-const INPUT_VIEWS=["pwhelp","chpw","checkout","editor","book","ledit","chat","delacc","report"];
+const SUB_VIEWS=["basket","search","myloc","chpw","delacc","report","areports","chat","section","biz","checkout","done","book","booked","market","listing","ledit","editor","activity","aorders"];
+const INPUT_VIEWS=["search","myloc","pwhelp","chpw","checkout","editor","book","ledit","chat","delacc","report"];
 function render(){
   document.body.className = (me ? me.role : "") + (view==="chat"&&me ? " chatv" : "");
   $("#cartbar").hidden=true;
@@ -943,8 +1223,8 @@ function render(){
   if(me.blocked){ $("#tabs").hidden=true; H(APP_NAME,"");
     A(`<div class="empty">${t("blocked")}<br><button class="btn light" onclick="logout()">${t("logout")}</button></div>`); return; }
   const T = {
-    customer:[["home","🏠","tab_home"],["activity","🧾","tab_activity"],["msgs","💬","tab_msgs"],["account","👤","tab_account"]],
-    owner:[["home","🏠","tab_home"],["inbox","🔔","tab_inbox"],["mybiz","🏪","tab_myshop"],["msgs","💬","tab_msgs"],["account","👤","tab_account"]],
+    customer:[["home","🏠","tab_home"],["msgs","💬","tab_chat"],["activity","🧾","tab_orders"],["account","👤","tab_profile"]],
+    owner:[["home","🏠","tab_home"],["inbox","🔔","tab_orders"],["mybiz","🏪","tab_myshop"],["msgs","💬","tab_chat"],["account","👤","tab_profile"]],
     admin:[["overview","📊","tab_home"],["bizs","🏪","businesses"],["amarket","🏷️","sec_market"],["users","👥","tab_users"]]
   }[me.role];
   if(!tab || !T.some(x=>x[0]===tab)) tab=T[0][0];
@@ -957,20 +1237,21 @@ function render(){
     return n?`<i class="dot">${n}</i>`:"";
   };
   $("#tabs").hidden=false;
-  $("#tabsIn").innerHTML=T.map(([k,i,l])=>`<button class="${tab===k?'on':''}" onclick="setTab('${k}')"><span>${i}</span>${t(l)}${badge(k)}</button>`).join("");
+  $("#tabsIn").innerHTML=T.map(([k,i,l])=>`<button class="${tab===k?'on':''}" onclick="setTab('${k}')"><span>${ICO[k]||i}</span>${t(l)}${badge(k)}</button>`).join("");
   if(INPUT_VIEWS.includes(view) && document.body.dataset.view===view) return;
   document.body.dataset.view=view;
   curBack=null;
   ({home:vHome,section:vSection,biz:vBiz,checkout:vCheckout,done:vDone,book:vBook,booked:vBooked,
     market:vMarket,listing:vListing,msgs:vMsgs,chat:vChat,delacc:vDelAcc,chpw:vChPw,report:vReport,areports:vAdminReports,ledit:vLEdit,activity:vActivity,account:vAccount,
     inbox:vInbox,mybiz:vMyBiz,editor:vEditor,
-    overview:vOverview,bizs:vAdminBiz,amarket:vAdminMarket,users:vAdminUsers,aorders:vAdminOrders})[view]();
+    overview:vOverview,search:vSearch,basket:vBasket,myloc:vMyLoc,bizs:vAdminBiz,amarket:vAdminMarket,users:vAdminUsers,aorders:vAdminOrders})[view]();
   hydrate(); syncHistory();
 }
-const H=(title,sub,extra="",onTitle="")=>{ const r=me?t("role_"+me.role):"";
+const H=(title,sub,extra="",onTitle="",right="")=>{ document.body.dataset.hv=view;
+  const left=extra.replace(/<br>$/,""), center=title.includes('class="hcenter"');
   const inner=`<h1>${title}</h1>${sub?`<p>${sub}</p>`:""}`;
-  $("#head").innerHTML=`<div class="hrow"><div class="hx">${extra.replace(/<br>$/,"")}${r&&view!=="chat"?`<span class="role">${r}</span>`:""}</div>${langBtn()}</div>`+
-    (onTitle?`<button class="topic" onclick="${onTitle}">${inner}</button>`:inner); };
+  const ttl=center?`<div class="htt"></div>`:(onTitle?`<button class="topic htt" onclick="${onTitle}">${inner}</button>`:`<div class="htt">${inner}</div>`);
+  $("#head").innerHTML=`<div class="hrow">${left}${ttl}<div class="hright">${right}${langBtn()}</div></div>`+(center?title:""); };
 const A=html=>{$("#app").innerHTML=html; enhancePw();};
 function enhancePw(){
   document.querySelectorAll('#app input[type=password]:not([data-pw])').forEach(inp=>{
@@ -979,7 +1260,7 @@ function enhancePw(){
     b.onclick=()=>{ const show=inp.type==="password"; inp.type=show?"text":"password"; b.textContent=show?t("hide_pw"):t("show_pw"); b.setAttribute("aria-pressed",String(show)); inp.focus(); };
     w.appendChild(b); });
 }
-const backBtn=(fn,label="back")=>{ curBack=fn; return `<button class="back" onclick="${fn}">${backArrow()} ${t(label)}</button><br>`; };
+const backBtn=(fn,label="back")=>{ curBack=fn; return `<button class="back" aria-label="${t(label)}" onclick="${fn}">${SV(LANGS[lang].dir==="rtl"?'<path d="M5 12h14M13 6l6 6-6 6"/>':'<path d="M19 12H5M11 6l-6 6 6 6"/>')}</button>`; };
 
 /* ===== ↩️ رجوع بالسحب من حافة الشاشة + زر الرجوع بالمتصفح ===== */
 let curBack=null, sw=null;
@@ -1010,7 +1291,7 @@ const chips=(keys,cur,setter,label)=>`<div class="chips">${keys.map(k=>`<button 
 /* ===== تسجيل الدخول والتسجيل ===== */
 function vLogin(){
   document.body.dataset.view="login";
-  H(`${APP_NAME} 🛵`,t("app_tag"));
+  H("","");
   A(`<div class="brand2"><img src="logo-mark-light.svg" alt=""><b>Deyoni<i>x</i></b><small>Buy • Sell • Everything</small></div><h2>${t("login")}</h2>
     <div class="box">${modeTabs("go('login')")}
       ${authMode==="phone"?`<label>${t("phone")}</label>${phoneRow("lcc","lp")}`:`<label>${t("email")}</label><input id="le2" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@example.com">`}
@@ -1055,7 +1336,7 @@ async function sendPwHelp(){
   if(digits(k).length<7){ $("#re").textContent=t("bad_phone"); return; }
   if(n.length<2){ $("#re").textContent=t("rq_name_err"); return; }
   $("#rb").textContent="⏳ ...";
-  try{ await fs.addDoc(fs.collection(fdb,"resets"),{phone:k,name:n.slice(0,60),time:Date.now(),status:"new"}); pwhelpSent=true; vPwHelp(); }
+  try{ const ref=await fs.addDoc(fs.collection(fdb,"resets"),{phone:k,name:n.slice(0,60),time:Date.now(),status:"new"}); pushNotify("reset",ref.id); pwhelpSent=true; vPwHelp(); }
   catch(e){ console.warn(e); $("#rb").textContent=t("rq_send"); $("#re").textContent=errMsg(e); }
 }
 /* admin: set a new password for a phone account (needs the small server function) */
@@ -1064,7 +1345,7 @@ async function adminSetPw(phone,rid){
   const pw=prompt(t("rq_newpw")+" ("+phone+")"); if(pw==null) return;
   if(pw.length<6){ alertBox(t("e_weak")); return; }
   try{ const tok=await auth.currentUser.getIdToken();
-    const r=await fetch(RESET_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({idToken:tok,email:keyEmail(phone),password:pw})});
+    const r=await fetch(RESET_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"resetpassword",idToken:tok,email:keyEmail(phone),password:pw})});
     const j=await r.json().catch(()=>({}));
     if(!r.ok) throw new Error(j.error||("HTTP "+r.status));
     if(rid) await fs.updateDoc(fs.doc(fdb,"resets",rid),{status:"done"});
@@ -1195,25 +1476,60 @@ async function confirmCode(){
 }
 function cancelSignup(){ pend=null; pendPw=null; vst={sent:false,conf:null,phone:"",left:0}; resetRV(); clearInterval(vTimer);
   if(auth.currentUser&&!me) fa.deleteUser(auth.currentUser).catch(()=>fa.signOut(auth)); go("signup"); }
-function logout(){ tab=null; cart={}; shop=null; view="login"; fa.signOut(auth); }
+async function logout(){ try{ if(pushTok&&me) await fs.updateDoc(fs.doc(fdb,"push",me.uid),{tokens:fs.arrayRemove(pushTok),updated:Date.now()}); }catch(e){}
+  tab=null; cart={}; shop=null; view="login"; fa.signOut(auth); }
 
 /* =========================================================
    🏠 الرئيسية والأقسام
    ========================================================= */
 function vHome(){
-  H(`${t("hello")} ${esc(me.name.split(" ")[0])} 👋`,t("what_need"));
+  const nNew=me.role==="owner"?inOrders.filter(o=>o.status==="new").length+inBookings.filter(b=>b.status==="pending").length:0;
+  const bar=`<button class="hib" aria-label="menu" onclick="setTab('account')">${SV('<path d="M4 6h16M4 12h16M4 18h16"/>')}</button>`;
+  restoreCart(); const cc=cartCount();
+  H(`<div class="hcenter"><img src="logo-mark-light.svg" alt=""><b>Deyoni<i>x</i></b><small>Buy • Sell • Everything</small></div>`,"",bar,"",
+    (cc?`<button class="hib bell" aria-label="${t("your_basket")}" onclick="openBasket()">${ICO.grocery}<b class="hbadge">${cc}</b></button>`:"")+`<button class="hib bell" aria-label="notifications" onclick="${me.role==="owner"?"setTab('inbox')":"seg='orders';openActivity()"}">${SV('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8z" fill="currentColor"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/>')}${nNew?"<i></i>":""}</button>`);
   const tiles=[...Object.keys(CATS),"market"].map(c=>{
     const n=c==="market"?0:approvedOf(c).length;
-    return `<button class="tile" onclick="openSec('${c}')"><span>${c==="market"?"🏷️":CATS[c].icon}</span><b>${t("sec_"+c)}</b>${n?`<small>${n}</small>`:""}</button>`;
+    return `<button class="tile" onclick="openSec('${c}')"><span class="ico">${ICO[c]}</span><b>${t("sec_"+c)}</b>${n?`<small>${n}</small>`:""}</button>`;
   }).join("");
   let top="";
   if(me.role==="owner"){
-    const s=myShop(), n=inOrders.filter(o=>o.status==="new").length+inBookings.filter(b=>b.status==="pending").length;
-    top=`<button class="card" style="margin-top:14px" onclick="setTab('${s?"inbox":"mybiz"}')"><div class="ic">${s?s.icon:"🏪"}</div>
-      <div class="grow"><b>${s?esc(s.name):t("add_biz_btn")}</b><small>${t("manage_biz")}</small></div>${n?`<i class="cnt">${t("new_n",{n})}</i>`:""}</button>
-      <div class="hint">${t("owner_home_hint")}</div>`;
+    const s=myShop();
+    top=`<button class="card" style="margin-top:12px" onclick="setTab('${s?"inbox":"mybiz"}')"><div class="ic">${s?s.icon:"🏪"}</div>
+      <div class="grow"><b>${s?esc(s.name):t("add_biz_btn")}</b><small>${t("manage_biz")}</small></div>${nNew?`<i class="cnt">${t("new_n",{n:nNew})}</i>`:""}</button>`;
   }
-  A(top+`<h2>${t("sections")}</h2><div class="tiles">${tiles}</div>`);
+  A(`<button class="locchip" style="margin-top:4px" onclick="go('myloc')"><span class="pin ico">${ICO.pin}</span><span style="min-width:0"><b>${t("your_loc")}</b><small>${me.landmark?esc(me.landmark):t("set_loc")}</small></span><span class="chev">⌄</span></button>
+    <div class="search">${ICO.search}<input id="sq" type="search" placeholder="${t("search_ph")}" onfocus="go('search')" readonly></div>
+    <div class="catcard"><div class="tiles t4">${tiles}</div></div>`+top);
+}
+/* ===== 📍 my location (landmark) ===== */
+function vMyLoc(){
+  H(t("your_loc"),"",backBtn(locFrom==="basket"?"locFrom='';go('basket')":"setTab('home')"));
+  A(`<div class="box" style="margin-top:14px"><label>${t("landmark")}</label><textarea id="mlm" placeholder="${t("landmark_ph")}">${esc(me.landmark||"")}</textarea>
+    <div class="hint">${t("loc_hint")}</div><button class="btn" id="mlb" onclick="saveMyLoc()">${t("save")}</button><div class="err" id="mle"></div></div>`);
+}
+async function saveMyLoc(){ const v=$("#mlm").value.trim().slice(0,200);
+  const ok=await save(()=>fs.updateDoc(fs.doc(fdb,"users",me.uid),{landmark:v}),"#mle"); if(ok){ me.landmark=v; if(locFrom==="basket"){ locFrom=""; go("basket"); } else setTab("home"); } }
+/* ===== 🔍 search: businesses, products, market ads ===== */
+let sq="";
+function vSearch(){
+  if(me.role!=="admin") startMarket();
+  H(t("search"),"",backBtn("sq='';setTab('home')"));
+  A(`<div class="search" style="margin-top:14px">${ICO.search}<input id="sq" type="search" placeholder="${t("search_ph")}" value="${esc(sq)}" oninput="sq=this.value;drawSearch()" autocomplete="off"></div><div id="sres" class="sres"></div>`);
+  drawSearch(); const i=$("#sq"); if(i){ i.focus(); i.setSelectionRange(i.value.length,i.value.length); }
+}
+function drawSearch(){
+  const box=$("#sres"); if(!box) return; const q=normQ(sq.trim());
+  if(q.length<2){ box.innerHTML=`<div class="empty">${t("search_hint")}</div>`; return; }
+  const has=x=>normQ(String(x||"")).includes(q);
+  const biz=shops.filter(s=>s.status==="approved"&&!blockedIds().includes(s.ownerId)&&(has(s.name)||has(s.type)||has(kindLbl(s))||has(t("sec_"+catOf(s)))));
+  const prods=[]; shops.filter(s=>s.status==="approved"&&!blockedIds().includes(s.ownerId)).forEach(s=>(s.menu||[]).forEach(it=>{ if(has(it.n)) prods.push({s,it}); }));
+  const ads=(listings||[]).filter(l=>l.status!=="removed"&&!blockedIds().includes(l.ownerId)&&(has(l.title)||has(l.desc)));
+  let h="";
+  if(biz.length) h+=`<h2>${t("businesses")}</h2>`+biz.slice(0,20).map(bizCard).join("");
+  if(prods.length) h+=`<h2>${t("products")}</h2>`+prods.slice(0,30).map(({s,it})=>`<button class="card" onclick="openBiz('${s.id}')">${it.img?IMG(it.img,"thumb"):`<div class="ic">${s.icon}</div>`}<div class="grow"><b>${esc(it.n)}</b><small>${esc(s.name)}</small><div class="pr">${money(it.p)}</div></div></button>`).join("");
+  if(ads.length) h+=`<h2>${t("sec_market")}</h2><div class="grid">`+ads.slice(0,20).map(lCard).join("")+`</div>`;
+  box.innerHTML=h||`<div class="empty">${t("no_results")}</div>`; hydrate();
 }
 function openSec(c){ if(c==="market"){ startMarket(); mkFilter="all"; go("market"); return; } secCat=c; svcFilter="all"; go("section"); }
 const openTag=s=>modeOf(s)==="contact" ? (s.open?tag([t("avail_tag"),"t-green"]):tag([t("unavail_tag"),"t-gray"])) : (s.open?tag([t("open"),"t-green"]):tag([t("closed_now"),"t-gray"]));
@@ -1227,12 +1543,31 @@ function vSection(){
   A((c==="services"?chips(["all",...SUBS],svcFilter,"svcFilter",k=>k==="all"?t("f_all"):SUBI[k]+" "+t("sub_"+k)):"<br>")+
     (list.length?list.map(bizCard).join(""):`<div class="empty">${t("no_places")}</div>`));
 }
-function openBiz(id){ if(!shop||shop.id!==id) cart={}; shop=shopOf(id); go("biz"); }
-const cartItems=()=>shop?shop.menu.map((m,i)=>({n:m.n,p:m.p,q:cart[i]||0})).filter(x=>x.q):[];
+function askBox(txt,okL,fn,cancelL,cancelFn){ const d=document.createElement("div"); d.className="ccov"; d.style.alignItems="center";
+  d.innerHTML=`<div class="box" style="max-width:340px;margin:0 16px;text-align:center"><p style="line-height:1.7;font-size:15px">${txt}</p><button class="btn" id="askok">${okL}</button><button class="btn light" id="askno">${cancelL||t("cancel_b")}</button></div>`;
+  document.body.appendChild(d); d.querySelector("#askok").onclick=()=>{ d.remove(); fn(); }; d.querySelector("#askno").onclick=()=>{ d.remove(); if(cancelFn) cancelFn(); }; }
+const saveCart=()=>{ try{ if(shop&&Object.keys(cart).length) localStorage.setItem("dx_cart",JSON.stringify({sid:shop.id,cart})); else localStorage.removeItem("dx_cart"); }catch(e){} };
+function restoreCart(){ if(shop&&cartCount()) return; try{ const c=JSON.parse(localStorage.getItem("dx_cart")||"null"); const s=c&&shopOf(c.sid); if(s){ shop=s; cart=c.cart||{}; } }catch(e){} }
+function openBiz(id){ restoreCart();
+  if(shop&&shop.id!==id&&cartCount()){ const old=shop.name;
+    askBox(t("other_shop_q",{s:esc(old)}),t("start_here"),()=>{ cart={}; saveCart(); shop=shopOf(id); go("biz"); },t("keep_basket"),()=>go("basket")); return; }
+  if(!shop||shop.id!==id) cart={}; shop=shopOf(id); go("biz"); }
+const cartItems=()=>shop?shop.menu.map((m,i)=>({i,n:m.n,p:m.p,img:m.img||"",q:cart[i]||0})).filter(x=>x.q):[];
 const cartCount=()=>cartItems().reduce((a,x)=>a+x.q,0);
 const subtotal=()=>cartItems().reduce((a,x)=>a+x.q*x.p,0);
 function vBiz(){
   shop=shopOf(shop.id)||shop; const s=shop, m=modeOf(s);
+  if(m==="order"){ H(t("sec_"+catOf(s)),"",backBtn(`secCat='${catOf(s)}';go('section')`),"",`<button class="hib" aria-label="search" onclick="go('search')">${ICO.search}</button>`);
+    let html=(s.photo?IMG(s.photo,"bcover"):`<div class="bcover">${s.icon}</div>`)+`<div class="btitle"><b>${esc(s.name)}</b>
+      <div class="bmeta"><span>${kindLbl(s)}${s.kind&&s.kind!=="other"&&s.type?" · "+esc(s.type):""}</span>${s.area?`<span>📍 ${esc(s.area)}</span>`:""}${openTag(s)}</div>
+      <div class="contact">${contactBtns(s.phone).replace(/^<div class="contact">|<\/div>$/g,'')}${s.ownerId!==me.uid&&me.role!=="admin"?`<button class="btn sm light" onclick="startChat('biz','${s.id}')">💬 ${t("send_msg")}</button><button class="btn sm light" onclick="openReport('biz','${s.id}')">${t("report")}</button>`:""}</div></div>`;
+    html+=(s.open?"":`<div class="warn">${t("shop_closed_warn")}</div>`)+`<h2>${t("menu_open")}</h2><div class="pgrid">`+(s.menu||[]).map((it,i)=>`
+      <div class="pcard">${it.img?IMG(it.img,""):`<div class="ph">${s.icon}</div>`}<div class="pb"><b>${esc(it.n)}</b>
+      <div class="pf"><span class="pr">${money(it.p)}</span>${s.open?(cart[i]?`<span class="pqty"><button onclick="chg(${i},-1)">−</button><span>${cart[i]}</span><button class="add" onclick="chg(${i},1)">+</button></span>`:`<button class="padd" aria-label="add" onclick="chg(${i},1)">+</button>`):""}</div></div></div>`).join("")+`</div>`;
+    A(html);
+    if(cartCount()&&s.open){ $("#cartbar").hidden=false;
+      $("#cartbar").innerHTML=`<div class="cartbar2"><button class="cb1" onclick="go('basket')">${ICO.grocery} ${t("cart_n")} (${cartCount()})</button><button class="cb2" id="cartBtn" onclick="go('checkout')"><span>${t("checkout")}</span><span>${money(subtotal())}</span></button></div>`; }
+    return; }
   H(`${s.icon} ${esc(s.name)}`,kindLbl(s)+(s.kind&&s.kind!=="other"&&s.type?" · "+esc(s.type):""),backBtn(`secCat='${catOf(s)}';go('section')`));
   let html=(s.photo?IMG(s.photo,"cover"):"")+`<div class="box" style="margin-top:14px">
     ${s.sub?`<div>${SUBI[s.sub]} ${t("sub_"+s.sub)}</div>`:""}${s.car?`<div>🚗 ${esc(s.car)}</div>`:""}${s.area?`<div>📍 ${esc(s.area)}</div>`:""}
@@ -1253,15 +1588,46 @@ function vBiz(){
     $("#cartBtn").innerHTML=`<span>${t("checkout")} <span class="n">${cartCount()}</span></span><span>${money(subtotal())}</span>`;
     $("#cartBtn").onclick=()=>go("checkout"); }
 }
-function chg(i,d){ cart[i]=Math.max(0,(cart[i]||0)+d); if(!cart[i]) delete cart[i]; go("biz",true); }
+function chg(i,d){ cart[i]=Math.max(0,(cart[i]||0)+d); if(!cart[i]) delete cart[i]; saveCart(); go(view==="basket"?"basket":"biz",true); }
+function bqty(i,d){ if(d<0&&(cart[i]||0)<=1) return; chg(i,d); }
+function brm(i){ askBox(t("remove_q"),t("yes_rm"),()=>{ delete cart[i]; saveCart(); go("basket",true); }); }
+function bclear(){ askBox(t("clear_q"),t("yes_rm"),()=>{ cart={}; saveCart(); go("basket",true); }); }
+let basketNote="", locFrom="";
+function openBasket(){ restoreCart(); go("basket"); }
+function vBasket(){
+  restoreCart(); if(shop) shop=shopOf(shop.id)||shop; const items=cartItems(), n=cartCount();
+  H(`${t("your_basket")} <small class="hcount">${n?t("items_n",{n}):""}</small>`,"",backBtn(shop?"go('biz')":"setTab('home')"),"",
+    n?`<button class="hib" aria-label="${t("clear_all")}" onclick="bclear()">${SV('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>')}</button>`:"");
+  if(!n){ A(`<div class="empty" style="padding-top:60px"><div style="color:var(--accent)" class="ico bigico">${ICO.grocery}</div><h2>${t("basket_empty")}</h2>
+    <button class="btn" onclick="${shop?"go('biz')":"setTab('home')"}">${t("go_shop")}</button></div>`); return; }
+  const s=shop, gone=Object.keys(cart).some(i=>!(s.menu||[])[i]);
+  A(`<div class="bshop">${s.photo?IMG(s.photo,"othumb"):`<span class="othumb">${s.icon}</span>`}<div class="grow"><b>${esc(s.name)}</b><small>${kindLbl(s)}</small></div>${openTag(s)}</div>
+    ${gone?`<div class="warn">${t("item_gone")}</div>`:""}${s.open?"":`<div class="warn">${t("closed_basket")}</div>`}
+    <div class="blist">${items.map(x=>`<div class="bline">${x.img?IMG(x.img,"bimg"):`<span class="bimg">${s.icon}</span>`}
+      <div class="grow"><b>${esc(x.n)}</b><small>${money(x.p)} ${t("each")}</small>
+        <div class="bctl"><span class="pqty"><button ${x.q<=1?'disabled style="opacity:.35"':''} onclick="bqty(${x.i},-1)">−</button><span>${x.q}</span><button class="add" onclick="bqty(${x.i},1)">+</button></span><b class="blt">${money(x.q*x.p)}</b></div></div>
+      <button class="brm" aria-label="remove" onclick="brm(${x.i})">${SV('<path d="M18 6 6 18M6 6l12 12"/>')}</button></div>`).join("")}</div>
+    <div class="locline"><span class="ico">${ICO.pin}</span><div class="grow"><b>${t("deliver_to")}</b><small>${me.landmark?esc(me.landmark):t("set_loc")}</small></div><button class="btn sm light" onclick="locFrom='basket';go('myloc')">${t("change")}</button></div>
+    <label>${t("notes")}</label><input id="bnote" value="${esc(basketNote)}" placeholder="${t("notes_ph")}" oninput="basketNote=this.value">
+    <div class="box sumbox" style="margin-top:12px"><div class="row"><span>${t("subtotal_l")}</span><span>${money(subtotal())}</span></div>
+      <div class="row"><span>${t("deliv_fee")}</span><span>${money(DELIVERY)}</span></div>
+      <div class="row t"><span>${t("total")}</span><span>${money(subtotal()+DELIVERY)}</span></div></div>
+    <button class="btn ${s.open&&!gone?"":"off"}" onclick="go('checkout')">${t("proceed")}</button>`);
+}
 
 /* ===== الطلب ===== */
+const coordsOf=u=>{ const m=String(u||"").match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/); return m?[+m[1],+m[2]]:null; };
+const mapBox=u=>{ const c=coordsOf(u); if(!c) return `<div class="mapbox"><span class="mpin">${ICO.pin}</span></div>`;
+  const [la,lo]=c, d=.004; return `<div class="mapbox"><iframe loading="lazy" title="map" src="https://www.openstreetmap.org/export/embed.html?bbox=${lo-d},${la-d*.7},${lo+d},${la+d*.7}&layer=mapnik&marker=${la},${lo}"></iframe></div>`; };
 function vCheckout(){
-  H(t("checkout"),esc(shop.name),backBtn("go('biz')","back_menu"));
-  A(`<h2>${t("your_order")}</h2>
-    <div class="box">${cartItems().map(x=>`<div class="row"><span>${x.q} × ${esc(x.n)}</span><span>${money(x.q*x.p)}</span></div>`).join("")}
-      <div class="row"><span>${t("delivery")}</span><span>${money(DELIVERY)}</span></div>
-      <div class="row t"><span>${t("total_cod")}</span><span>${money(subtotal()+DELIVERY)}</span></div></div>
+  H(t("checkout"),"",backBtn("go('basket')"));
+  A(`${mapBox(loc||me.map)}
+    <div class="locline"><span class="ico">${ICO.pin}</span><div class="grow"><b>${t("your_loc")}</b><small>${me.landmark?esc(me.landmark):t("set_loc")}</small></div></div>
+    <div class="box sumbox" style="margin-top:12px">${cartItems().map(x=>`<div class="row"><span>${x.q} × ${esc(x.n)}</span><span>${money(x.q*x.p)}</span></div>`).join("")}
+      <div class="row"><span>${t("deliv_fee")}</span><span>${money(DELIVERY)}</span></div>
+      <div class="row t"><span>${t("total")}</span><span>${money(subtotal()+DELIVERY)}</span></div></div>
+    <button class="btn" id="send" onclick="placeOrder()">${t("place_order")}</button>
+    <div class="err" id="formErr"></div>
     <h2>${t("delivery")}</h2>
     <div class="box">
       <label>${t("name")}</label><input id="nm" value="${esc(me.name)}">
@@ -1271,18 +1637,16 @@ function vCheckout(){
       <div class="err" id="locErr"></div>
       <label>${t("paste_link")}</label><input id="link" value="${esc(me.map||'')}" placeholder="https://maps.app.goo.gl/..." dir="ltr">
       <label>${t("landmark")}</label><textarea id="lm" placeholder="${t("landmark_ph")}">${esc(me.landmark||'')}</textarea>
-      <label>${t("notes")}</label><input id="nt" placeholder="${t("notes_ph")}">
+      <label>${t("notes")}</label><input id="nt" value="${esc(basketNote)}" placeholder="${t("notes_ph")}">
     </div>
-    <button class="btn" id="send" onclick="placeOrder()">${t("send_order")}</button>
-    <div class="err" id="formErr"></div>
-    <div class="hint" style="text-align:center">${t("send_hint")}</div>`);
+    <div class="hint" style="text-align:center">${t("total_cod")} · ${t("send_hint")}</div>`);
 }
 function getLoc(){
   const fail=()=>{ $("#locBtn").textContent=t("use_loc"); $("#locErr").textContent=t("loc_fail"); };
   $("#locBtn").textContent=t("loc_finding");
   try{ if(!navigator.geolocation) return fail();
     navigator.geolocation.getCurrentPosition(p=>{ loc=`https://maps.google.com/?q=${p.coords.latitude.toFixed(6)},${p.coords.longitude.toFixed(6)}`;
-      $("#locBtn").className="loc ok"; $("#locBtn").textContent=t("loc_ok"); },fail,{enableHighAccuracy:true,timeout:10000});
+      $("#locBtn").className="loc ok"; $("#locBtn").textContent=t("loc_ok"); const mb=document.querySelector(".mapbox"); if(mb) mb.outerHTML=mapBox(loc); },fail,{enableHighAccuracy:true,timeout:10000});
   }catch(e){ fail(); }
 }
 async function placeOrder(){
@@ -1292,11 +1656,12 @@ async function placeOrder(){
   if(miss.length){ $("#formErr").textContent=t("missing")+miss.join(t("sep")); return; }
   $("#send").textContent=t("sending");
   const ok=await save(async()=>{
-    await fs.addDoc(fs.collection(fdb,"orders"),{shopId:shop.id,shopOwnerId:shop.ownerId,shopName:shop.name,shopIcon:shop.icon,
+    const ref=await fs.addDoc(fs.collection(fdb,"orders"),{shopId:shop.id,shopOwnerId:shop.ownerId,shopName:shop.name,shopIcon:shop.icon,
       customerId:me.uid,items:cartItems(),sub:subtotal(),delivery:DELIVERY,...f,status:"new",time:Date.now()});
+    pushNotify("order_new",ref.id);
     fs.updateDoc(fs.doc(fdb,"users",me.uid),{landmark:f.landmark,map:loc?me.map||"":f.map}).catch(()=>{});
   },"#formErr");
-  if(ok){ cart={}; loc=null; go("done"); } else $("#send").textContent=t("send_order");
+  if(ok){ cart={}; basketNote=""; saveCart(); loc=null; go("done"); } else $("#send").textContent=t("place_order");
 }
 function vDone(){
   H(t("order_sent_title"),"");
@@ -1308,7 +1673,11 @@ const orderCard=(o,extra="",showCustomer=false)=>`<div class="order"><div class=
     <div class="row t"><span>${t("total")}</span><span>${money(o.sub+o.delivery)}</span></div>
     ${showCustomer?`<div class="hint">👤 ${esc(o.name)} — 📞 <a href="tel:${esc(o.phone)}" dir="ltr">${esc(o.phone)}</a><br>${o.landmark?`🏠 ${esc(o.landmark)}<br>`:""}${o.map?`📍 <a href="${esc(o.map)}" target="_blank" rel="noopener">${t("open_map")}</a><br>`:""}${o.note?`📝 ${esc(o.note)}`:""}</div>`:""}
     <div class="muted" style="margin-top:6px">${ago(o.time)}</div>${extra}</div>`;
-function setStatus(id,st){ save(()=>fs.updateDoc(fs.doc(fdb,"orders",id),{status:st})); }
+let openRow=null;
+const orow=(o,full)=>{ const it=(o.items||[])[0]||{}; const op=openRow===o.id;
+  return `<div class="orow${op?" op":""}"><button class="orh" onclick="openRow=openRow==='${o.id}'?null:'${o.id}';go(view,true)">${it.img?IMG(it.img,"othumb"):`<span class="othumb">${o.shopIcon||"🍽️"}</span>`}
+    <span class="grow"><b>${esc(o.name||"")}</b><small>#${String(o.id).slice(-4).toUpperCase()} · ${ago(o.time)}</small></span><span class="pill p-${o.status}">${t("st_"+o.status)}</span></button>${op?full:""}</div>`; };
+function setStatus(id,st){ save(async()=>{ await fs.updateDoc(fs.doc(fdb,"orders",id),{status:st}); pushNotify("order_status",id); }); }
 
 /* ===== حجز المواعيد ===== */
 function startBook(){ bookDate=null; bookTime=null; taken=new Set(); go("book"); }
@@ -1352,9 +1721,10 @@ async function confirmBook(){
   try{
     const b=fs.writeBatch(fdb);
     b.set(fs.doc(fdb,"slots",slotId),{bizId:shop.id,date:bookDate,time:bookTime,customerId:me.uid,bizOwnerId:shop.ownerId});
-    b.set(fs.doc(fs.collection(fdb,"bookings")),{bizId:shop.id,bizOwnerId:shop.ownerId,bizName:shop.name,bizIcon:shop.icon,customerId:me.uid,
+    const bref=fs.doc(fs.collection(fdb,"bookings"));
+    b.set(bref,{bizId:shop.id,bizOwnerId:shop.ownerId,bizName:shop.name,bizIcon:shop.icon,customerId:me.uid,
       name:v("bn"),phone:v("bp"),note:v("bnote"),date:bookDate,slot:bookTime,slotId,status:"pending",time:Date.now()});
-    await b.commit();
+    await b.commit(); pushNotify("booking_new",bref.id);
     busy=false; stopSlots(); go("booked");
   }catch(e){ busy=false; console.warn(e); $("#bk").textContent=t("confirm_book");
     $("#bkErr").textContent=((e&&e.code)||"").includes("permission")?t("slot_taken"):errMsg(e); }
@@ -1371,17 +1741,19 @@ const bkCard=(b,extra="",showCust=false)=>`<div class="order"><div class="top"><
   <div class="muted">${ago(b.time)}</div>${extra}</div>`;
 function setBk(id,st){
   const b=[...myBookings,...inBookings,...allBookings].find(x=>x.id===id); if(!b) return;
-  save(async()=>{ const bt=fs.writeBatch(fdb); bt.update(fs.doc(fdb,"bookings",id),{status:st}); if(st==="cancelled"&&b.slotId) bt.delete(fs.doc(fdb,"slots",b.slotId)); await bt.commit(); });
+  save(async()=>{ const bt=fs.writeBatch(fdb); bt.update(fs.doc(fdb,"bookings",id),{status:st}); if(st==="cancelled"&&b.slotId) bt.delete(fs.doc(fdb,"slots",b.slotId)); await bt.commit(); pushNotify("booking_status",id); });
 }
 
 /* ===== 🏷️ بيع وشراء ===== */
 const findListing=id=>[...listings,...myListings].find(l=>l.id===id);
 const lCard=l=>`<button class="lcard" onclick="openListing('${l.id}')">${l.img?IMG(l.img,"limg"):`<div class="limg ph">${MCI[l.cat]||"📦"}</div>`}
-  <b>${esc(l.title)}</b><span class="pr">${money(l.price)}</span><small class="muted">${ago(l.time)}</small></button>`;
+  <b>${esc(l.title)}</b><span class="pr">${money(l.price)}</span>${l.city?`<small class="muted">📍 ${cityLbl(l.city)}${l.area?" · "+esc(l.area):""}</small>`:""}<small class="muted">${ago(l.time)}</small></button>`;
+let mkCity=(()=>{ try{ return localStorage.getItem("dx_mkcity")||""; }catch(e){ return ""; } })();
 function vMarket(){
   H("🏷️ "+t("sec_market"),"",backBtn("go('home')"));
-  const list=listings.filter(l=>l.status==="active"&&!blockedIds().includes(l.ownerId)&&(mkFilter==="all"||l.cat===mkFilter));
-  A(`<button class="btn" onclick="newListing()">${t("sell_btn")}</button>`+
+  const list=listings.filter(l=>l.status==="active"&&!blockedIds().includes(l.ownerId)&&(mkFilter==="all"||l.cat===mkFilter)&&(!mkCity||l.city===mkCity));
+  A(`<button class="btn" onclick="newListing()">${t("sell_btn")}</button>
+    <select id="mkcity" style="margin-top:12px" onchange="mkCity=this.value;try{localStorage.setItem('dx_mkcity',mkCity)}catch(e){};go('market',true)"><option value="">📍 ${t("all_cities")}</option>${CITIES.filter(k=>k!=="other").map(k=>`<option value="${k}" ${mkCity===k?'selected':''}>📍 ${cityLbl(k)}</option>`).join("")}</select>`+
     chips(["all",...MCATS],mkFilter,"mkFilter",k=>k==="all"?t("f_all"):MCI[k]+" "+t("mc_"+k))+
     (list.length?`<div class="grid">${list.map(lCard).join("")}</div>`:`<div class="empty">${t("market_empty")}</div>`));
 }
@@ -1397,6 +1769,7 @@ function vListing(){
   A((gi.length?`<div class="gal">${gi.map(id=>IMG(id,"cover")).join("")}</div>${gi.length>1?`<div class="galn">📷 ${gi.length} · ⟷</div>`:""}`:"")+`<div class="box" style="margin-top:14px"><div class="big pr">${money(l.price)}</div>
     ${l.status!=="active"?lTag(l.status):""}
     ${l.desc?`<p style="margin-top:10px;line-height:1.7;white-space:pre-wrap">${esc(l.desc)}</p>`:""}
+    ${l.city?`<div style="margin-top:8px">📍 <b>${cityLbl(l.city)}</b>${l.area?" · "+esc(l.area):""}</div>`:""}
     <div class="hint">${t("seller")} ${esc(l.ownerName)} · ${ago(l.time)}</div>${contactBtns(l.phone)}${!isMine&&me.role!=="admin"?`<button class="btn msg" onclick="startChat('listing','${l.id}')">${t("send_msg")}</button>
       <div style="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap"><button class="btn sm light" onclick="openReport('listing','${l.id}')">${t("report")}</button><button class="btn sm light" onclick="blockUser('${l.ownerId}')">${t("block_user")}</button></div>`:""}</div>
     ${isMine?`<button class="btn light" onclick="editListing('${l.id}')">${t("edit")}</button>
@@ -1406,9 +1779,9 @@ function vListing(){
 function setL(id,st){ save(()=>fs.updateDoc(fs.doc(fdb,"listings",id),{status:st})); }
 const MAXLIMG=6;
 const lImgs=l=>(l.imgs&&l.imgs.length)?l.imgs:(l.img?[l.img]:[]);
-function newListing(){ ldraft={id:"",title:"",price:"",cat:"other",desc:"",imgs:[],phone:me.phone}; go("ledit"); }
-function editListing(id){ const l=findListing(id); ldraft={id:l.id,title:l.title,price:String(l.price),cat:l.cat,desc:l.desc||"",imgs:[...lImgs(l)],phone:toLocal(l.phone)}; go("ledit"); }
-function syncL(){ ldraft.title=$("#lt").value.trim(); ldraft.price=$("#lpr").value; ldraft.cat=$("#lc").value; ldraft.desc=$("#ld").value.trim(); ldraft.phone=$("#lph").value.trim(); }
+function newListing(){ let c=""; try{ c=localStorage.getItem("dx_city")||""; }catch(e){} ldraft={id:"",title:"",price:"",cat:"other",desc:"",imgs:[],phone:me.phone,city:c,area:""}; go("ledit"); }
+function editListing(id){ const l=findListing(id); ldraft={id:l.id,title:l.title,price:String(l.price),cat:l.cat,desc:l.desc||"",imgs:[...lImgs(l)],phone:toLocal(l.phone),city:l.city||"",area:l.area||""}; go("ledit"); }
+function syncL(){ ldraft.title=$("#lt").value.trim(); ldraft.price=$("#lpr").value; ldraft.cat=$("#lc").value; ldraft.desc=$("#ld").value.trim(); ldraft.phone=$("#lph").value.trim(); ldraft.city=$("#lcity").value; ldraft.area=$("#larea").value.trim().slice(0,60); }
 function redrawL(){ const y=window.scrollY; vLEdit(); hydrate(); window.scrollTo(0,y); }
 function vLEdit(){
   const d=ldraft;
@@ -1419,6 +1792,8 @@ function vLEdit(){
     <label>${t("what_sell")}</label><input id="lt" value="${esc(d.title)}" placeholder="${t("l_title_ph")}">
     <label>${t("price_iqd")}</label><input id="lpr" type="number" inputmode="numeric" value="${esc(d.price)}" dir="ltr">
     <label>${t("l_cat")}</label><select id="lc">${MCATS.map(k=>`<option value="${k}" ${d.cat===k?'selected':''}>${MCI[k]} ${t("mc_"+k)}</option>`).join("")}</select>
+    <label>📍 ${t("l_city")}</label><select id="lcity"><option value="">${t("choose_city")}</option>${CITIES.map(k=>`<option value="${k}" ${d.city===k?'selected':''}>${cityLbl(k)}</option>`).join("")}</select>
+    <label>${t("l_area")}</label><input id="larea" value="${esc(d.area||"")}" placeholder="${t("l_area_ph")}">
     <label>${t("l_desc")}</label><textarea id="ld" placeholder="${t("l_desc_ph")}">${esc(d.desc)}</textarea>
     <label>${t("l_contact")}</label><input id="lph" type="tel" dir="ltr" value="${esc(d.phone)}">
   </div>
@@ -1429,8 +1804,10 @@ function lDelImg(i){ ldraft.imgs.splice(i,1); redrawL(); }
 async function saveListing(){
   syncL(); const d=ldraft, price=parseInt(digits(d.price),10);
   if(!d.title||!(price>=0)||!validPhone(d.phone)){ $("#lErr").textContent=t("listing_err"); return; }
+  if(!d.city){ $("#lErr").textContent=t("missing")+t("l_city"); return; }
+  try{ localStorage.setItem("dx_city",d.city); }catch(e){}
   $("#lsave").textContent=t("saving");
-  const data={title:d.title,price,cat:d.cat,desc:d.desc,img:d.imgs[0]||"",imgs:d.imgs,phone:toIntl(d.phone)};
+  const data={title:d.title,price,cat:d.cat,desc:d.desc,img:d.imgs[0]||"",imgs:d.imgs,phone:toIntl(d.phone),city:d.city,area:d.area||""};
   let newId=d.id;
   const ok=await save(async()=>{ if(d.id) await fs.updateDoc(fs.doc(fdb,"listings",d.id),data);
     else { const r=await fs.addDoc(fs.collection(fdb,"listings"),{...data,ownerId:me.uid,ownerName:me.name,status:"active",time:Date.now()}); newId=r.id; } },"#lErr");
@@ -1505,8 +1882,8 @@ function vReport(){
 async function sendReport(){
   const r=reportTarget, reason=(document.querySelector('input[name=rr]:checked')||{}).value||"other";
   $("#rbtn").textContent=t("sending");
-  const ok=await save(()=>fs.addDoc(fs.collection(fdb,"reports"),{type:r.type,targetId:r.id,targetName:r.name||"",ownerId:r.ownerId||"",ownerName:r.ownerName||"",
-    reason,note:$("#rnote").value.trim().slice(0,500),from:me.uid,fromName:me.name,time:Date.now()}),"#rerr");
+  const ok=await save(async()=>{ const ref=await fs.addDoc(fs.collection(fdb,"reports"),{type:r.type,targetId:r.id,targetName:r.name||"",ownerId:r.ownerId||"",ownerName:r.ownerName||"",
+    reason,note:$("#rnote").value.trim().slice(0,500),from:me.uid,fromName:me.name,time:Date.now()}); pushNotify("report",ref.id); },"#rerr");
   if(ok){ alertBox(t("report_thanks")); go(r.from); } else $("#rbtn").textContent=t("send_report");
 }
 async function blockUser(uid){
@@ -1578,6 +1955,7 @@ async function deleteAccount(){
     mine.forEach(s=>jobs.push(fs.deleteDoc(fs.doc(fdb,"shops",s.id))));
     myListings.filter(l=>l.status!=="removed").forEach(l=>jobs.push(fs.updateDoc(fs.doc(fdb,"listings",l.id),{status:"removed"})));
     myOrders.forEach(o=>jobs.push(fs.updateDoc(fs.doc(fdb,"orders",o.id),{name:"—",phone:"",map:"",landmark:"",note:""})));
+    jobs.push(fs.deleteDoc(fs.doc(fdb,"push",me.uid)).catch(()=>{}));
     const today=ymd(new Date());
     myBookings.forEach(b=>{ const open=["pending","confirmed"].includes(b.status)&&b.date>=today;
       jobs.push((async()=>{ if(open){ const bt=fs.writeBatch(fdb); bt.update(fs.doc(fdb,"bookings",b.id),{status:"cancelled"}); if(b.slotId) bt.delete(fs.doc(fdb,"slots",b.slotId)); await bt.commit(); }
@@ -1716,6 +2094,25 @@ document.addEventListener("click",e=>{
   if(/^(https?:|mailto:|tel:)/.test(h) && (a.target==="_blank"||!h.startsWith("tel:"))){ e.preventDefault(); location.href=h; }
 },true);
 
+/* ===== 🔔 push notifications (iPhone app) ===== */
+function pushNotify(action,id){ try{ if(!API_URL()||!id) return; const send=tok=>fetch(API_URL(),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,id,idToken:tok||""})}).catch(()=>{});
+  if(auth&&auth.currentUser) auth.currentUser.getIdToken().then(send).catch(()=>{}); else send(""); }catch(e){} }
+let pushReady=false, pushTok="";
+async function setupPush(){
+  if(!NATIVE||!me) return; const P=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.PushNotifications; if(!P) return;
+  if(pushReady){ try{ await P.register(); }catch(e){} return; }
+  pushReady=true;
+  try{
+    P.addListener("registration",async tk=>{ pushTok=tk.value; if(!me) return; try{ await fs.setDoc(fs.doc(fdb,"push",me.uid),{tokens:fs.arrayUnion(tk.value),lang,updated:Date.now()},{merge:true}); }catch(e){ console.warn("push save",e); } });
+    P.addListener("registrationError",e=>console.warn("push reg",e));
+    P.addListener("pushNotificationActionPerformed",a=>{ const d=(a&&a.notification&&a.notification.data)||{};
+      if(d.go==="chat"&&d.id){ openChat(d.id); } else if(d.go==="inbox") setTab("inbox"); else if(d.go==="orders"){ seg="orders"; openActivity(); }
+      else if(d.go==="bookings"){ seg="bookings"; openActivity(); } else if(d.go==="bizs") setTab("bizs"); else if(d.go==="users") setTab("users"); else if(d.go==="reports") go("areports"); });
+    let st=await P.checkPermissions(); if(st.receive==="prompt"||st.receive==="prompt-with-rationale") st=await P.requestPermissions();
+    if(st.receive==="granted") await P.register();
+  }catch(e){ console.warn("push",e); }
+}
+
 /* ===== ⟳ pull down to refresh ===== */
 (function(){
   let p=null; const TH=80;
@@ -1747,7 +2144,7 @@ async function postMsg(extra,preview){
   const b=fs.writeBatch(fdb);
   b.set(fs.doc(fs.collection(fdb,"chats",chatId,"msgs")),{from:me.uid,text:"",time:now,...extra});
   b.update(fs.doc(fdb,"chats",chatId),{last:{text:preview.slice(0,200),from:me.uid,time:now},["unread."+other]:fs.increment(1)});
-  await b.commit();
+  await b.commit(); pushNotify("msg",chatId);
 }
 async function sendMsg(){
   const inp=$("#mtext"), text=inp.value.trim(); if(!text) return;
@@ -1804,15 +2201,16 @@ function vAccount(){ H(t("tab_account")+" 👤",""); A((me.role==="owner"?`<butt
    ========================================================= */
 function vInbox(){
   const s=myShop();
-  H(t("tab_inbox")+" 🔔",s?`${s.icon} ${esc(s.name)}`:"");
+  H(`<span class="ico hti">${ICO.mybiz}</span>${t("biz_dash")}`,"");
   if(!s){ A(`<div class="empty">${t("no_biz")}<br><button class="btn" onclick="setTab('mybiz')">${t("add_biz_now")}</button></div>`); return; }
   const warn=s.status!=="approved"?`<div class="warn">${s.status==="pending"?t("shop_pending_warn"):t("shop_susp_warn")}</div>`:"";
   const m=modeOf(s);
   if(m==="order"){
     const next={new:[["accepted","accept","green"],["cancelled","reject","red"]],accepted:[["onway","out_delivery",""]],onway:[["delivered","mark_delivered","green"]]};
     const today=inOrders.filter(o=>Date.now()-o.time<86400000&&o.status!=="cancelled");
-    A(warn+`<div class="stats" style="margin-top:14px"><div class="stat"><b>${today.length}</b><small>${t("today_orders")}</small></div><div class="stat"><b>${money(today.reduce((a,o)=>a+o.sub,0))}</b><small>${t("today_sales")}</small></div></div>
-      <h2>${t("all_orders")}</h2>`+(inOrders.length?inOrders.map(o=>orderCard(o,(next[o.status]||[]).map(([st,l,c])=>`<button class="btn sm ${c}" onclick="setStatus('${o.id}','${st}')">${t(l)}</button>`).join(""),true)).join(""):`<div class="empty">${t("no_orders_o")}</div>`));
+    A(warn+`<div class="stats s3" style="margin-top:14px"><div class="stat"><b>${inOrders.filter(o=>o.status==="new").length}</b><small>${t("new_orders")}</small></div><div class="stat"><b>${inOrders.filter(o=>["accepted","onway"].includes(o.status)).length}</b><small>${t("active_n")}</small></div><div class="stat"><b>${today.length}</b><small>${t("today_n")}</small></div></div>
+      <div class="hint" style="text-align:center">${t("today_sales")}: <b>${money(today.reduce((a,o)=>a+o.sub,0))}</b></div>
+      <div class="rhead"><h2>${t("recent_orders")}</h2></div><div class="olist">`+(inOrders.length?inOrders.map(o=>orow(o,orderCard(o,(next[o.status]||[]).map(([st,l,c])=>`<button class="btn sm ${c}" onclick="setStatus('${o.id}','${st}')">${t(l)}</button>`).join(""),true))).join(""):`<div class="empty">${t("no_orders_o")}</div>`)+`</div>`);
   } else if(m==="book"){
     const todayK=ymd(new Date());
     const act=bkSort(inBookings.filter(b=>["pending","confirmed"].includes(b.status)&&b.date>=todayK));
@@ -1895,7 +2293,7 @@ async function saveShop(){
   const data={name:d.name,type:d.type,phone:toIntl(d.phone),icon:d.icon,area:d.area,photo:d.photo,
     menu:m==="order"?d.menu:[], car:d.cat==="taxi"?d.car:"", sub:d.cat==="services"?d.sub:"", kind:KINDS[d.cat]?d.kind:"", schedule:m==="book"?d.schedule:null};
   const ok=await save(()=> d.id ? fs.updateDoc(fs.doc(fdb,"shops",d.id),data)
-    : fs.addDoc(fs.collection(fdb,"shops"),{...data,cat:d.cat,ownerId:me.uid,ownerName:me.name,ownerPhone:me.phone,status:"pending",open:true,created:Date.now()}),"#eErr");
+    : fs.addDoc(fs.collection(fdb,"shops"),{...data,cat:d.cat,ownerId:me.uid,ownerName:me.name,ownerPhone:me.phone,status:"pending",open:true,created:Date.now()}).then(r=>pushNotify("shop_new",r.id)),"#eErr");
   if(ok) setTab("mybiz"); else $("#saveBtn").textContent=t("save");
 }
 

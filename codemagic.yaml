@@ -49,6 +49,37 @@ workflows:
           /usr/libexec/PlistBuddy -c "Delete :UISupportedInterfaceOrientations" $PL || true
           /usr/libexec/PlistBuddy -c "Add :UISupportedInterfaceOrientations array" $PL
           /usr/libexec/PlistBuddy -c "Add :UISupportedInterfaceOrientations:0 string UIInterfaceOrientationPortrait" $PL
+      - name: Push notifications
+        script: |
+          PL=ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Delete :UIBackgroundModes" $PL || true
+          /usr/libexec/PlistBuddy -c "Add :UIBackgroundModes array" $PL
+          /usr/libexec/PlistBuddy -c "Add :UIBackgroundModes:0 string remote-notification" $PL
+          cat > ios/App/App/App.entitlements <<'XML'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict><key>aps-environment</key><string>production</string></dict></plist>
+          XML
+          python3 - <<'PY'
+          import re
+          p='ios/App/App.xcodeproj/project.pbxproj'; s=open(p).read()
+          if 'CODE_SIGN_ENTITLEMENTS' not in s:
+              s=re.sub(r'(PRODUCT_BUNDLE_IDENTIFIER = [^;]+;)', r'\1\n\t\t\t\tCODE_SIGN_ENTITLEMENTS = App/App.entitlements;', s)
+          open(p,'w').write(s)
+          a='ios/App/App/AppDelegate.swift'; d=open(a).read()
+          if 'didRegisterForRemoteNotificationsWithDeviceToken' not in d:
+              add = """
+              func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+                  NotificationCenter.default.post(name: .capacitorDidRegisterForRemoteNotifications, object: deviceToken)
+              }
+              func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
+                  NotificationCenter.default.post(name: .capacitorDidFailToRegisterForRemoteNotifications, object: error)
+              }
+          """
+              i=d.rstrip().rfind('}'); d=d[:i]+add+'}\n'
+          open(a,'w').write(d)
+          print('entitlements:', 'CODE_SIGN_ENTITLEMENTS' in open(p).read(), ' appdelegate:', 'capacitorDidRegisterForRemoteNotifications' in d)
+          PY
       - name: Code signing
         script: |
           keychain initialize
